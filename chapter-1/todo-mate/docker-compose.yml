@@ -1,0 +1,56 @@
+services:
+  kamori:
+    image: ghcr.io/usekamori/kamori:latest
+    ports:
+      - "3110:3110"
+      - "3111:3111"
+    environment:
+      INGEST_TOKEN: ${INGEST_TOKEN:-todomate-dev}
+      ALLOWED_ORIGINS: http://localhost:5173
+      MCP_PORT: 3111
+    volumes:
+      - kamori-data:/app/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      KAMORI_URL: http://kamori:3110
+      INGEST_TOKEN: ${INGEST_TOKEN:-todomate-dev}
+    depends_on:
+      - kamori
+    develop:
+      watch:
+        - action: sync
+          path: ./server
+          target: /app/server
+        - action: rebuild
+          path: package.json
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:3000
+      VITE_KAMORI_URL: http://localhost:3110
+      VITE_KAMORI_TOKEN: ${INGEST_TOKEN:-todomate-dev}
+    depends_on:
+      - backend
+      - kamori
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /app/src
+        - action: rebuild
+          path: package.json
+
+volumes:
+  kamori-data:
