@@ -1,0 +1,78 @@
+# Chapter 4: Your First Skill
+
+## Folder: `chapter-4`
+
+## What's in this `todo-mate` folder
+
+Same application bugs as Chapter 3. The significant addition is the `.claude/skills/` directory containing the first working Skills. `bug-ticket-from-logs` is the spine Skill built step by step in the chapter. `commit-message-helper` and `repo-orientation` are the two orbit Skills refined at the end. Four further orbit sketches (`pr-summary`, `acceptance-criteria-builder`, `handoff-summary`, `code-review-checklist`) are included as description-only stubs.
+
+## Bugs present
+
+1. **Persistence bug** (from Chapter 2) — tasks disappear after a page refresh.
+2. **Filter state bug** (from Chapter 3) — the active filter resets to `All` on every page refresh.
+
+## New in this `todo-mate` folder vs Chapter 3
+
+- `.claude/skills/bug-ticket-from-logs/SKILL.md` — v1: frontmatter trigger, 8-step method, Kamori evidence handling, guardrails.
+- `.claude/skills/bug-ticket-from-logs/templates/bug-ticket.md` — output template.
+- `.claude/skills/commit-message-helper/SKILL.md` — orbit Skill.
+- `.claude/skills/repo-orientation/SKILL.md` — orbit Skill.
+- `.claude/skills/pr-summary/SKILL.md` — stub.
+- `.claude/skills/acceptance-criteria-builder/SKILL.md` — stub.
+- `.claude/skills/handoff-summary/SKILL.md` — stub.
+- `.claude/skills/code-review-checklist/SKILL.md` — stub.
+
+## `todo-mate` File Structure
+
+```
+chapter-4/
+  todo-mate/
+  docker-compose.yml
+    Dockerfile.frontend
+    Dockerfile.backend
+    .env.example
+    index.html
+    package.json
+    tsconfig.json
+    vite.config.ts
+    .claude/
+      skills/
+        bug-ticket-from-logs/
+          SKILL.md
+          templates/
+            bug-ticket.md
+        commit-message-helper/
+          SKILL.md
+        repo-orientation/
+          SKILL.md
+        pr-summary/
+          SKILL.md
+        acceptance-criteria-builder/
+          SKILL.md
+        handoff-summary/
+          SKILL.md
+        code-review-checklist/
+          SKILL.md
+    src/
+      ...
+    server/
+      ...
+```
+
+## How to run
+
+```bash
+docker compose up
+```
+
+## Exercise
+
+Start Claude Code from the project folder and run `/skills` to confirm the Skills are visible. Then test `bug-ticket-from-logs` with three requests in separate sessions:
+
+**Direct trigger** — paste a Kamori log line and ask: `Turn these logs into a bug ticket.`
+
+**Paraphrased trigger** — paste the same log and ask: `Can you make a GitHub issue from this error output?` — the Skill should still load.
+
+**Non-trigger** — paste `saveTask` from `src/store/taskStore.ts` and ask: `Explain what this function does.` — the Skill must not load.
+
+For each test confirm whether `Skill(bug-ticket-from-logs)` appears in Claude's output. Record what you observe using the variation note template from Listing 5-25 (a preview of Chapter 5's testing approach).
