@@ -1,0 +1,1 @@
+When log evidence is available, use `bug-ticket-from-logs` to turn the evidence into a structured bug ticket. Preserve uncertainty. Do not invent causes, timestamps, affected users, or reproduction steps.

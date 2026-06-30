@@ -1,0 +1,1 @@
+When the repository context is available, use `repo-orientation` first to identify the most relevant files, components, and state boundaries. Keep the orientation short and focused on the current failure.
