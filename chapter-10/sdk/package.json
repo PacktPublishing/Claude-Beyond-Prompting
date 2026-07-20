@@ -1,0 +1,17 @@
+{
+  "name": "agent-sdk-path",
+  "version": "1.0.0-chapter-10",
+  "private": true,
+  "type": "module",
+  "description": "Optional TypeScript companion for Chapter 10. The same gather -> act -> verify loop, started from code with no interactive session — the headless surface a background agent is built on. Runs against this chapter's ToDo Mate app.",
+  "scripts": {
+    "fix-bug": "tsx fix-bug.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.207"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

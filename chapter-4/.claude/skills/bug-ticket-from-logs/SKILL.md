@@ -45,14 +45,12 @@ Suggest one or two next checks that a developer could perform. Keep these checks
 
 Use the structure from `templates/bug-ticket.md`.
 
-If the template is not available, produce the same sections directly in the response: short bug title, summary, observed behavior, expected behavior, evidence, suspected area, reproduction notes, open questions, and suggested
-next check.
+If the template is not available, produce the same sections directly in the response: short bug title, summary, observed behavior, expected behavior, evidence, suspected area, reproduction notes, open questions, and suggested next check.
 
 ## Kamori-shaped evidence
 
-When the supplied evidence contains Kamori-style fields such as `service`,
-`level`, `received_at`, `trace_id`, or `message`, preserve those fields in
-the Evidence section. Treat them as evidence, not as proof of cause.Do not query Kamori or any MCP server from this Skill.
+When the supplied evidence contains Kamori-style fields such as `service`, `level`, `received_at`, `trace_id`, or `message`, preserve those fields in the Evidence section. Treat them as evidence, not as proof of cause. Do not query Kamori or any MCP server from this Skill.
+
 ## Guardrails
 
 Do not invent file names, root causes, severity, user impact, owners, or affected releases.

@@ -3,7 +3,7 @@
 ## Purpose
 
 Use this workflow when a week of repository activity needs to become a structured
-status update for the team, a lead, or a stakeholder audience.
+status update for the team.
 
 ## Moment-specific material
 

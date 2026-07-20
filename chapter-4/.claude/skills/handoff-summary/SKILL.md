@@ -1,9 +1,6 @@
 ---
-
 name: handoff-summary
-description: Produce a structured handoff note from the current session state, completed work, and open items. Use when the user needs to preserve context for another person or a future
-session to continue.
-
+description: Produce a structured handoff note from the current session state, completed work, and open items. Use when the user needs to preserve context for another person or a future session to continue.
 ---
 
 # Handoff Summary

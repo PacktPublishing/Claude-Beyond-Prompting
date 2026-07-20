@@ -1,9 +1,6 @@
 ---
-
-name: pr-summary  
- description: Draft a structured pull request description from a supplied diff, branch, or commit list. Use when the user asks for a PR description, pull request body, or review-ready  
- summary of a completed change.
-
+name: pr-summary
+description: Draft a structured pull request description from a supplied diff, branch, or commit list. Use when the user asks for a PR description, pull request body, or review-ready summary of a completed change.
 ---
 
 # PR Summary

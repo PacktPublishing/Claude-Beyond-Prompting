@@ -1,4 +1,6 @@
 .vscode
 .DS_STORE
 node_modules
-SPEC.md
+SPEC*.md
+PENDING-CHAPTER-UPDATES.md
+ 

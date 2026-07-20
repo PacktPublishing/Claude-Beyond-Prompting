@@ -1,8 +1,6 @@
 ---
-
-name: code-review-checklist  
- description: Generate a structured review checklist from a supplied diff or completed change. Use when the user asks for a list of things to confirm before merging.
-
+name: code-review-checklist
+description: Generate a structured review checklist from a supplied diff or completed change. Use when the user asks for a list of things to confirm before merging.
 ---
 
 # Code Review Checklist

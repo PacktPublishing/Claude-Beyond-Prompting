@@ -1,0 +1,30 @@
+# Release Note from Merged Changes
+
+Use this workflow when a set of merged PRs or commits needs to become a structured
+release note for a reviewer, release manager, or stakeholder audience.
+
+Use it when:
+The user provides a commit log, merged PR list, branch diff, or a manually assembled
+list of changes and asks for a release note, release summary, or structured description
+of what shipped.
+
+Don't use it when:
+The user wants a weekly status update, a bug triage note, a handoff summary, or when
+no change evidence has been supplied.
+
+Skills this workflow uses:
+
+- `pr-summary`
+- `commit-message-helper`
+
+Expected output:
+A structured release note with an overall summary, changes grouped by area, and a
+section for deferred or incomplete items. Includes a handoff note describing what
+evidence was used and what is still missing.
+
+Related files:
+
+- `WORKFLOW.md`
+- `tests/`
+- `maintenance/`
+- `review/`

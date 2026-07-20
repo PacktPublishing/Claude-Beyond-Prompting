@@ -109,6 +109,10 @@ End with a handoff summary that separates known evidence from requested evidence
 
 A partial triage note with an evidence gap section.
 
+### Safe fallback:
+
+Ask for the smallest useful missing evidence, such as the console log excerpt, network result, storage snapshot, or exact reproduction sequence.
+
 ## Safe fallbacks
 
 If the supplied logs are too small to support a ticket, say what is missing and ask for the smallest useful evidence.

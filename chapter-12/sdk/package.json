@@ -1,0 +1,19 @@
+{
+  "name": "agent-sdk-path",
+  "version": "1.0.0-chapter-12",
+  "private": true,
+  "type": "module",
+  "description": "Optional TypeScript companion for Chapter 12. Tool-backed workflow steps driven from code: validate-ticket.ts runs the deterministic ticket validator under allowedTools + permissionMode: 'dontAsk' (the SDK form of the action contract); bug-ticket-from-logs.ts loads this repository's CLAUDE.md and skills via settingSources; fix-bug.ts drives the gather -> act -> verify loop against the ToDo Mate app.",
+  "scripts": {
+    "validate-ticket": "tsx validate-ticket.ts",
+    "bug-ticket": "tsx bug-ticket-from-logs.ts",
+    "fix-bug": "tsx fix-bug.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.207"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

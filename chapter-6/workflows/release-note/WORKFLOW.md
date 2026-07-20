@@ -3,7 +3,7 @@
 ## Purpose
 
 Use this workflow when a set of merged PRs or commits needs to become a structured
-release note for a reviewer, release manager, or stakeholder audience.
+release note for a reviewer or release manager.
 
 ## Moment-specific material
 

@@ -2,16 +2,16 @@
 
 ## Folder: `chapter-4`
 
-## What's in this `todo-mate` folder
+## What's in this chapter
 
-Same application bugs as Chapter 3. The significant addition is the `.claude/skills/` directory containing the first working Skills. `bug-ticket-from-logs` is the spine Skill built step by step in the chapter. `commit-message-helper` and `repo-orientation` are the two orbit Skills refined at the end. Four further orbit sketches (`pr-summary`, `acceptance-criteria-builder`, `handoff-summary`, `code-review-checklist`) are included as description-only stubs.
+The `todo-mate` app carries the same application bugs as Chapter 3. The significant addition is the `.claude/skills/` directory (at the chapter root, beside `todo-mate/`) containing the first working Skills. `bug-ticket-from-logs` is the spine Skill built step by step in the chapter. `commit-message-helper` and `repo-orientation` are the two orbit Skills refined at the end. Four further orbit sketches (`pr-summary`, `acceptance-criteria-builder`, `handoff-summary`, `code-review-checklist`) are included as description-only stubs.
 
 ## Bugs present
 
 1. **Persistence bug** (from Chapter 2) — tasks disappear after a page refresh.
 2. **Filter state bug** (from Chapter 3) — the active filter resets to `All` on every page refresh.
 
-## New in this `todo-mate` folder vs Chapter 3
+## New in this chapter vs Chapter 3
 
 - `.claude/skills/bug-ticket-from-logs/SKILL.md` — v1: frontmatter trigger, 8-step method, Kamori evidence handling, guardrails.
 - `.claude/skills/bug-ticket-from-logs/templates/bug-ticket.md` — output template.
@@ -22,12 +22,32 @@ Same application bugs as Chapter 3. The significant addition is the `.claude/ski
 - `.claude/skills/handoff-summary/SKILL.md` — stub.
 - `.claude/skills/code-review-checklist/SKILL.md` — stub.
 
-## `todo-mate` File Structure
+## File Structure
+
+The `.claude/` folder sits at the chapter root, a sibling of `todo-mate/` (same convention as Chapters 5–8). It is read by Claude Code on your machine — the running app never uses it, so it is not part of the Docker image.
 
 ```
 chapter-4/
+  .claude/
+    skills/
+      bug-ticket-from-logs/
+        SKILL.md
+        templates/
+          bug-ticket.md
+      commit-message-helper/
+        SKILL.md
+      repo-orientation/
+        SKILL.md
+      pr-summary/
+        SKILL.md
+      acceptance-criteria-builder/
+        SKILL.md
+      handoff-summary/
+        SKILL.md
+      code-review-checklist/
+        SKILL.md
   todo-mate/
-  docker-compose.yml
+    docker-compose.yml
     Dockerfile.frontend
     Dockerfile.backend
     .env.example
@@ -35,24 +55,6 @@ chapter-4/
     package.json
     tsconfig.json
     vite.config.ts
-    .claude/
-      skills/
-        bug-ticket-from-logs/
-          SKILL.md
-          templates/
-            bug-ticket.md
-        commit-message-helper/
-          SKILL.md
-        repo-orientation/
-          SKILL.md
-        pr-summary/
-          SKILL.md
-        acceptance-criteria-builder/
-          SKILL.md
-        handoff-summary/
-          SKILL.md
-        code-review-checklist/
-          SKILL.md
     src/
       ...
     server/
