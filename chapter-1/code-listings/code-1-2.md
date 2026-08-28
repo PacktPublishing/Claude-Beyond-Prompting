@@ -1,4 +1,4 @@
-I’m working in a simple task list app built with React (Vite) and Express.
+I’m working in a simple task list app built with React, Vite and Express.
 
 The app loads, but the task list does not render correctly.
 Here is the browser console error:

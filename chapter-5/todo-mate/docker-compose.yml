@@ -1,6 +1,9 @@
 services:
   kamori:
     image: ghcr.io/usekamori/kamori:latest
+    # Don't stream Kamori's own HTTP access logs into `docker compose up` — they
+    # bury the kamori-logs sidecar. Logs are still collected: `docker compose logs kamori`.
+    attach: false
     ports:
       - "3110:3110"
       - "3111:3111"
@@ -57,7 +60,7 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command:
       [
-        "apk add -q --no-cache curl jq >/dev/null 2>&1 && sleep 3 && curl -sN http://kamori:3110/v1/stream -H 'Authorization: Bearer ${INGEST_TOKEN:-todomate-dev}' | jq -r '.body | fromjson'",
+        "apk add -q --no-cache curl jq >/dev/null 2>&1 && sleep 3 && AFTER=$$(curl -s 'http://kamori:3110/v1/logs?limit=1&order=desc' -H 'Authorization: Bearer ${INGEST_TOKEN:-todomate-dev}' | jq '.logs[0].id // 0') && echo \"[kamori-logs] live tail — streaming entries after id=$$AFTER (no history replay)\" && curl -sN \"http://kamori:3110/v1/stream?after_id=$$AFTER\" -H 'Authorization: Bearer ${INGEST_TOKEN:-todomate-dev}' | jq -r --unbuffered '.body | fromjson'",
       ]
     depends_on:
       - kamori

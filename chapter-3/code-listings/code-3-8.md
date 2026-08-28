@@ -1,4 +1,4 @@
-# Candidate Skill: acceptance-criteria-builder
+# Candidate Skill: pr-summary
 
-Use when a rough feature request, bug report, or task idea needs observable
-criteria for deciding when the work is complete.
+Use when a completed branch or set of commits needs a structured pull request
+description that a reviewer can evaluate without asking for more context.

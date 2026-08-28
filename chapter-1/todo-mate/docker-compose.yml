@@ -1,6 +1,9 @@
 services:
   kamori:
     image: ghcr.io/usekamori/kamori:latest
+    # Don't stream Kamori's own HTTP access logs into `docker compose up` — they
+    # bury the kamori-logs sidecar. Logs are still collected: `docker compose logs kamori`.
+    attach: false
     ports:
       - "3110:3110"
       - "3111:3111"

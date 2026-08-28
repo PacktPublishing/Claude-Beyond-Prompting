@@ -1,18 +1,29 @@
-You are helping me debug frontend issues in this project.
+⏺ Likely cause: tasks is null when TaskList renders.
 
-Whenever I provide an error, follow this diagnostic process.
+Line 18 calls tasks.map(...), and calling .map on null throws
 
-Context I will provide:
+this exact TypeError. The usual reason is that the list starts as
 
-- A short description of the problem
-- The relevant error output
+null — for example, an empty localStorage key parsed straight
 
-Diagnostic process:
+into state — before any tasks exist.
 
-1. Restate the problem briefly.
-2. Identify the most likely causes.
-3. For each cause, explain why it fits the error.
-4. Point to the files or components I should inspect first.
-5. Suggest the smallest next debugging step.
-6. Tell me what I should verify before making changes.
-7. If there are multiple possible causes, explain how to distinguish between them.
+    Files to inspect first:
+
+    - TaskList.tsx, around line 18, where .map is called.
+
+    - Wherever tasks comes from: the state, hook, or store that reads the
+
+    saved tasks.
+
+    Smallest next step: Log tasks just before the .map call and reload
+
+    the page.
+
+    Confirm it is null, not an empty array.
+
+Verify before changing: Check that null is the real state on
+
+first load, and that the value comes from the localStorage read
+
+and not from somewhere else.

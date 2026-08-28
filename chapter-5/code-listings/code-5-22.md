@@ -35,7 +35,7 @@ saved.
 ## Evidence
 
 ```
-[todo-web] ERROR 2026-02-14T10:22:41Z trace=trc_9f1a2c
+[todo-web] ERROR 2025-09-28T02:00:42.418Z trace=trc_51y8un
 Task appears saved in the UI, but after refresh it disappears.
 Console: Failed to persist task after form submit.
 ```
@@ -53,10 +53,10 @@ Reproduction steps are not yet confirmed. No browser, device, storage state, or 
 
 - Is the persistence call synchronous or asynchronous? If async, is `await` missing before the success state is set?
 - Is there error handling around the persistence call, or does it fail silently?
-- Are there additional log entries for `trace=trc_9f1a2c` that include a stack trace or earlier warning?
+- Are there additional log entries for `trace=trc_51y8un` that include a stack trace or earlier warning?
 - Is this reproducible on demand, or was it a one-off occurrence?
 
 ## Suggested next checks
 
 1. Search for the form submit handler and confirm whether the success state is set before or after the persistence call resolves.
-2. Search logs for other entries sharing `trace=trc_9f1a2c` — a stack trace or earlier warning from the same trace may identify the failure point.
+2. Search logs for other entries sharing `trace=trc_51y8un` — a stack trace or earlier warning from the same trace may identify the failure point.

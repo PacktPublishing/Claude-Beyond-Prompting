@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kamori": {
+      "type": "http",
+      "url": "http://localhost:3111/mcp"
+    }
+  }
+}

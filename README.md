@@ -39,10 +39,21 @@ Each chapter folder contains a `todo-mate/` subfolder with the runnable applicat
 
 ---
 
-## Setup (Docker Compose)
+## Installation
+
+Install dependencies once per chapter folder before running either way:
 
 ```bash
 $ cd chapter-N/todo-mate   # replace N with your chapter number
+$ npm install
+```
+
+---
+
+## Running with Docker Compose
+
+```bash
+$ cd chapter-N/todo-mate
 $ docker compose up --build
 ```
 
@@ -56,6 +67,25 @@ $ docker compose up --build
 Logs from both the frontend and backend are streamed to your terminal by the `kamori-logs` service and ingested into Kamori's SQLite database for later MCP queries.
 
 To stop: `Ctrl+C`, then `docker compose down` to remove containers (add `-v` to also wipe the Kamori log database).
+
+---
+
+## Running locally (without Docker)
+
+If you prefer to run the app without Docker, start Kamori separately first (see [kamori.io](https://kamori.io) for installation), then:
+
+```bash
+$ cd chapter-N/todo-mate
+$ npm install          # skip if already done
+$ npm run dev
+```
+
+| Service     | URL                   |
+| ----------- | --------------------- |
+| Frontend    | http://localhost:5173 |
+| Backend API | http://localhost:3000 |
+
+You will need a running Kamori instance and must set `VITE_KAMORI_URL` and `INGEST_TOKEN` in `.env` to match it. Chapters that use Kamori's MCP server (Part IV) require Docker Compose or a manually started Kamori process.
 
 ---
 
@@ -74,7 +104,7 @@ Copy `.env.example` to `.env` before running if you want to override defaults:
 
 ## Kamori
 
-[Kamori](https://github.com/usekamori) is the structured logging and observability server used throughout the book. It accepts JSON log events via `POST /v1/ingest`, stores them in a local SQLite database, and exposes them over a streaming endpoint (`GET /v1/stream`) and an MCP server (introduced in Part IV).
+[Kamori](https://kamori.io) is the structured logging and observability server used throughout the book. It accepts JSON log events via `POST /v1/ingest`, stores them in a local SQLite database, and exposes them over a streaming endpoint (`GET /v1/stream`) and an MCP server (introduced in Part IV).
 
 The `kamori-logs` Docker Compose service tails the stream and pretty-prints events to your terminal so you can see log evidence while following along.
 

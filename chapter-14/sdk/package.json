@@ -1,0 +1,23 @@
+{
+  "name": "agent-sdk-path",
+  "version": "1.0.0-chapter-13",
+  "private": true,
+  "type": "module",
+  "description": "Optional TypeScript companion for Chapter 13. Connected investigation driven from code: kamori-investigation.ts wires the Kamori log store into a gather -> correlate loop via one mcpServers option, gathering runtime evidence alongside repository evidence (mock-kamori-server.ts keeps it runnable offline). Carried forward from Ch12: validate-ticket.ts (allowedTools + permissionMode), bug-ticket-from-logs.ts (settingSources + skills), fix-bug.ts (the gather -> act -> verify loop).",
+  "scripts": {
+    "kamori-investigation": "tsx kamori-investigation.ts",
+    "rcooni-filing": "tsx rcooni-filing.ts",
+    "validate-ticket": "tsx validate-ticket.ts",
+    "bug-ticket": "tsx bug-ticket-from-logs.ts",
+    "fix-bug": "tsx fix-bug.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.207",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

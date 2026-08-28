@@ -1,5 +1,5 @@
-# Candidate Skill: repo-orientation
+# Candidate Skill: commit-message-helper
 
-Use when a reader or contributor needs a guided first pass through the repo structure, important files, and likely starting points.
+Use when a completed change needs a concise commit message that follows the project convention and does not overstate the change.
 
-This task may deserve a Skill because it repeats during onboarding, follows a stable method, and should adapt to the current repo without becoming a generic tour.
+This task may deserve a Skill because it is small but frequent, the convention is stable, and the output benefits from consistency.

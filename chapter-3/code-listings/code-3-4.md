@@ -1,5 +1,11 @@
-# Candidate Skill: bug-ticket-from-logs
+---
+name: bug-ticket-from-logs
+description: Turns application logs, console errors, stack traces, or bug evidence into a clear developer-facing bug ticket. Use when the user asks to create, draft, triage, or structure a bug report from logs or runtime evidence.
+---
 
-Use when runtime evidence, console errors, stack traces, or Kamori excerpts need to become a clear developer-facing bug ticket.
+# Bug Ticket from Logs
 
-This task deserves a Skill because it repeats across debugging work, drifts when the method is rewritten from memory, requires judgment about evidence and interpretation, and benefits from the same caution rules across cases.
+- Read logs, directly or retrieved from Kamori.
+- Separate observed evidence from possible interpretation.
+- Preserve details from the logs.
+- Draft a developer-facing issue in Markdown.

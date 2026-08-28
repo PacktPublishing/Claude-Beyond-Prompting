@@ -4,7 +4,7 @@
 
 ## What's in this chapter
 
-The `todo-mate` app carries the same application bugs as Chapter 3. The significant addition is the `.claude/skills/` directory (at the chapter root, beside `todo-mate/`) containing the first working Skills. `bug-ticket-from-logs` is the spine Skill built step by step in the chapter. `commit-message-helper` and `repo-orientation` are the two orbit Skills refined at the end. Four further orbit sketches (`pr-summary`, `acceptance-criteria-builder`, `handoff-summary`, `code-review-checklist`) are included as description-only stubs.
+The `todo-mate` app carries the same application bugs as Chapter 3. The significant addition is the `.claude/skills/` directory (at the chapter root, beside `todo-mate/`) containing the first working Skills. `bug-ticket-from-logs` is the spine Skill built step by step in the chapter. `commit-message-helper` and `repo-orientation` are the two orbit Skills refined at the end. Four further orbit Skills (`pr-summary`, `acceptance-criteria-builder`, `handoff-summary`, `code-review-checklist`) are included as sketches: each has a frontmatter description and a short instruction body, not the full method.
 
 ## Bugs present
 
@@ -17,10 +17,10 @@ The `todo-mate` app carries the same application bugs as Chapter 3. The signific
 - `.claude/skills/bug-ticket-from-logs/templates/bug-ticket.md` — output template.
 - `.claude/skills/commit-message-helper/SKILL.md` — orbit Skill.
 - `.claude/skills/repo-orientation/SKILL.md` — orbit Skill.
-- `.claude/skills/pr-summary/SKILL.md` — stub.
-- `.claude/skills/acceptance-criteria-builder/SKILL.md` — stub.
-- `.claude/skills/handoff-summary/SKILL.md` — stub.
-- `.claude/skills/code-review-checklist/SKILL.md` — stub.
+- `.claude/skills/pr-summary/SKILL.md` — orbit Skill sketch.
+- `.claude/skills/acceptance-criteria-builder/SKILL.md` — orbit Skill sketch.
+- `.claude/skills/handoff-summary/SKILL.md` — orbit Skill sketch.
+- `.claude/skills/code-review-checklist/SKILL.md` — orbit Skill sketch.
 
 ## File Structure
 
@@ -61,10 +61,17 @@ chapter-4/
       ...
 ```
 
+## Where the evidence appears
+
+The persistence bug produces evidence in two separate places, and they carry different messages:
+
+- **Kamori (`kamori-logs` container)** — the frontend logger (`src/utils/logger.ts`) posts a structured `todo-web` entry when the post-submit verification fails: `Failed to persist task after form submit` with `details: "localStorage write returned undefined; UI displayed success state"`. This is the evidence used in the chapter (Code 4.27). Kamori adds `received_at`; the client stamps `trace_id` (`trc_` + 6 chars).
+- **Browser DevTools console** — `loadTasks()` reads the `todo-items` key, which is empty because `saveTasks()` writes to `todo-tasks`, so `JSON.parse('')` throws and the store logs `Failed to load tasks from localStorage` (plus a `SyntaxError`) on every load and on every add. The `Failed to persist...` message never reaches the console; it goes only to Kamori.
+
 ## How to run
 
 ```bash
-docker compose up
+docker compose up --build
 ```
 
 ## Exercise

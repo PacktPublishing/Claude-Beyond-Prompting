@@ -1,3 +1,5 @@
+import { v4 as uuidv4 } from 'uuid'
+
 const KAMORI_URL = import.meta.env.VITE_KAMORI_URL ?? 'http://localhost:3110'
 const KAMORI_TOKEN = import.meta.env.VITE_KAMORI_TOKEN ?? ''
 
@@ -11,7 +13,7 @@ function send(level: LogLevel, message: string, fields?: Fields): void {
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${KAMORI_TOKEN}`,
     },
-    body: JSON.stringify({ service: 'todo-web', level, message, ...fields }),
+    body: JSON.stringify({ service: 'todo-web', level, message, trace_id: 'trc_' + uuidv4().slice(0, 6), ...fields }),
   }).catch(() => {
     console.warn(`[logger] ${level.toUpperCase()} ${message}`, fields ?? '')
   })

@@ -67,8 +67,9 @@ Add a task, confirm it appears in the list, then refresh the page. Observe that 
   "service": "todo-web",
   "level": "error",
   "message": "Failed to persist task after form submit",
+  "trace_id": "trc_51y8un",
   "details": "localStorage write returned undefined; UI displayed success state",
-  "received_at": "2026-06-29T12:21:09.012Z"
+  "received_at": "2025-09-28T02:00:42.418Z"
 }
 ```
 

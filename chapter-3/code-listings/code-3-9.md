@@ -1,3 +1,4 @@
-# Candidate Skill: handoff-summary
+# Candidate Skill: acceptance-criteria-builder
 
-Use when a session is ending, or work is transferring, and the current state is to be preserved clearly enough for another person or future session to continue.
+Use when a rough feature request, bug report, or task idea needs observable
+criteria for deciding when the work is complete.

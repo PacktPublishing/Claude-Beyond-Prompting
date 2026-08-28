@@ -1,4 +1,5 @@
-# Candidate Skill: pr-summary
+# Candidate Skill: repo-orientation
 
-Use when a completed branch or set of commits needs a structured pull request
-description that a reviewer can evaluate without asking for more context.
+Use when a reader or contributor needs a guided first pass through the repo structure, important files, and likely starting points.
+
+This task may deserve a Skill because it repeats during onboarding, follows a stable method, and should adapt to the current repo without becoming a generic tour.

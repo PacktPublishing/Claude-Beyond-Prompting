@@ -1,5 +1,5 @@
-# Candidate Skill: commit-message-helper
+# Candidate Skill: bug-ticket-from-logs
 
-Use when a completed change needs a concise commit message that follows the project convention and does not overstate the change.
+Use when runtime evidence, console errors, stack traces, or Kamori excerpts need to become a clear developer-facing bug ticket.
 
-This task may deserve a Skill because it is small but frequent, the convention is stable, and the output benefits from consistency.
+This task deserves a Skill because it repeats across debugging work, drifts when the method is rewritten from memory, requires judgment about evidence and interpretation, and benefits from the same caution rules across cases.

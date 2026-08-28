@@ -1,4 +1,5 @@
 import { KamoriClient } from '@usekamori/sdk'
+import { v4 as uuidv4 } from 'uuid'
 
 const client = new KamoriClient({
   url: process.env.KAMORI_URL ?? 'http://localhost:3110',
@@ -11,7 +12,7 @@ type Fields = Record<string, unknown>
 
 function send(level: LogLevel, message: string, fields?: Fields): void {
   try {
-    client.log({ level, service: 'todo-api', message, ...fields })
+    client.log({ level, service: 'todo-api', message, trace_id: 'trc_' + uuidv4().slice(0, 6), ...fields })
   } catch (err) {
     process.stderr.write(`[logger] Kamori unavailable: ${err}\n`)
   }
