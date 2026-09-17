@@ -1,0 +1,1 @@
+$ claude mcp add --transport http --scope project kamori http://localhost:3111/mcp

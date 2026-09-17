@@ -1,5 +1,19 @@
-❯ Can you draft GitHub issue from this stack trace and trace ID?
+# Skill Variation Notes
 
-[todo-web] ERROR 2025-09-28T02:00:42.418Z trace=trc_51y8un  
-Task appears saved in the UI, but after refresh it disappears.  
-Console: Failed to persist task after form submit.
+Skill: bug-ticket-from-logs
+Date: 2026-02-14
+
+Direct request:
+Expected: Skill loads and writes a structured bug ticket.
+Observed: [record what happened]
+
+Paraphrased request:
+Expected: Skill loads and treats "GitHub issue" as a ticket-writing intent.
+Observed: [record what happened]
+
+Nearby non-trigger request:
+Expected: Skill does not load.
+Observed: [record what happened]
+
+Revision decision:
+[Name the smallest change to make, or write "No change needed."]

@@ -1,6 +1,6 @@
 ---
 name: repo-orientation
-description: Produce a compact orientation note for a specific task in the current repository. Use when the user asks to understand, onboard to, or navigate a codebase for a particular task. Do not use for full architecture documents, codebase summaries, or requests to explain the entire project.
+description: Produces a compact orientation note for a specific task in the current repository. This skill should be used when the user asks to understand, onboard to, or navigate a codebase for a particular task. It should not be used for full architecture documents, codebase summaries, or requests to explain the entire project.
 ---
 
 ## Use case

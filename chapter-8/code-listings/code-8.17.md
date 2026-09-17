@@ -1,0 +1,22 @@
+```
+workflows/
+  bug-triage-from-evidence/
+    WORKFLOW.md
+    README.md
+    tests/
+      trigger-cases.md
+      fixtures.md
+      expected-output.md
+      core-case.md
+    maintenance/
+      workflow-failure-checklist.md
+      weak-points.md
+      OWNERS.md
+      VERSION.md
+      CHANGELOG.md
+      scope-note.md
+      revision-triggers.md
+    review/
+      review-checklist.md
+      human-approval-boundaries.md
+```

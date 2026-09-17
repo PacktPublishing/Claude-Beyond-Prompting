@@ -7,6 +7,7 @@ A summary of the observed behavior.
 An evidence section that preserves relevant supplied details.
 A suspected area only when the evidence supports it.
 Unknowns or missing evidence.
+Open questions.
 Acceptance criteria or next checks.
 A handoff summary.
 

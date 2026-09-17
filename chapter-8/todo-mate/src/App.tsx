@@ -16,7 +16,7 @@ export function App() {
 
   return (
     <div className="app">
-      <h1 className="wordmark">Todo Mate</h1>
+      <h1 className="wordmark">ToDo Mate</h1>
       <TaskForm onAdd={addTask} />
       <TaskFilter current={filter} onChange={setFilter} />
       <TaskList

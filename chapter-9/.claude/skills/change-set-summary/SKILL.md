@@ -1,7 +1,7 @@
 ---
 
 name: change-set-summary
-description: Draft a structured summary of a body of work spanning multiple commits, PRs, branches, or mixed implementation states. Use when the user needs to summarise a sprint, a release, a feature branch, a batch of merged PRs, or any collection of changes too large for a single PR description. Do not use for single-PR descriptions, commit messages, or bug reports without a multi-change summary intent.
+description: Drafts a structured summary of a body of work spanning multiple commits, PRs, branches, or mixed implementation states. This skill should be used when the user needs to summarise a sprint, a release, a feature branch, a batch of merged PRs, or any collection of changes too large for a single PR description. It should not be used for single-PR descriptions, commit messages, or bug reports without a multi-change summary intent.
 
 ---
 

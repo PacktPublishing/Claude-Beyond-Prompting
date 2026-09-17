@@ -1,6 +1,6 @@
 ---
 name: kamori-debug-error
-description: Investigate an error against the connected Kamori log store — find where and how often it occurs, inspect representative events, and reconstruct the request chain by trace_id. Use when the user pastes an error, exception, stack trace, or log message and asks what is happening, how often, or where it comes from, and a Kamori MCP connection is available. Do not use to write a bug ticket (use bug-ticket-from-logs) or to modify code.
+description: Investigates an error against the connected Kamori log store — find where and how often it occurs, inspect representative events, and reconstruct the request chain by trace_id. This skill should be used when the user pastes an error, exception, stack trace, or log message and asks what is happening, how often, or where it comes from, and a Kamori MCP connection is available. It should not be used to write a bug ticket (use bug-ticket-from-logs) or to modify code.
 ---
 
 ## Use case

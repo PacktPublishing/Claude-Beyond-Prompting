@@ -20,7 +20,7 @@ The reader should have completed Chapters 1–7 before working through this chap
    ```
    [todo:persist] skipped write because serialized task list was empty
    ```
-   This bug is intentional. It provides the console evidence used in the triage fixture.
+   This bug is intentional. It provides the Kamori log evidence used in the triage fixture.
 
 ## Fixed from Chapter 7
 
@@ -41,7 +41,7 @@ The full `workflows/bug-triage-from-evidence/` package:
 - `tests/core-case.md` — combined test: trigger + fixture + expected output (Code 8.7)
 - `maintenance/workflow-failure-checklist.md` — reusable checklist of failure modes (Codes 8.1–8.2)
 - `maintenance/weak-points.md` — named risks for this workflow (Code 8.3)
-- `maintenance/CODEOWNERS.md` — stewardship assignment (Code 8.8)
+- `maintenance/OWNERS.md` — stewardship assignment (Code 8.8)
 - `maintenance/VERSION.md` — current version and assumptions (Code 8.9)
 - `maintenance/CHANGELOG.md` — versioned record of changes and reasons (Code 8.10)
 - `maintenance/scope-note.md` — what this workflow is and is not for (Code 8.11)
@@ -81,7 +81,7 @@ chapter-8/
       repo-orientation/
       change-set-summary/
   code-listings/
-    code-8.1.md  …  code-8.15.md
+    code-8.1.md  …  code-8.17.md
   todo-mate/             ← skipped-write bug present
     src/
       hooks/useTasks.ts  ← saveTasks(tasks) instead of saveTasks(next)
@@ -99,7 +99,7 @@ chapter-8/
       maintenance/
         workflow-failure-checklist.md
         weak-points.md
-        CODEOWNERS.md
+        OWNERS.md
         VERSION.md
         CHANGELOG.md
         scope-note.md
@@ -136,7 +136,11 @@ docker compose up
 1. Open the Todo app in the browser.
 2. Add a task (e.g. "Buy milk").
 3. Confirm the task appears in the list.
-4. Open the browser console — note the `skipped write` warning.
+4. Open the browser console — note the `[todo:persist] skipped write because serialized task list was empty` warning.
 5. Refresh the page — the task is gone.
 
-The console output will match the fixture in `workflows/bug-triage-from-evidence/tests/fixtures.md`.
+The browser console prints each event in Kamori format (`message { key: "value" }`). The
+same events are sent to the Kamori log server as structured JSON records — visible under
+`kamori-logs` in the `docker compose up` output, or via `http://localhost:3110/v1/logs`.
+Those JSON records are what the fixture in
+`workflows/bug-triage-from-evidence/tests/fixtures.md` captures.

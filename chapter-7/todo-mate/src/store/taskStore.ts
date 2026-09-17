@@ -1,8 +1,10 @@
 import type { Task, FilterState } from '../types'
 import { logger } from '../utils/logger'
 
-const TASKS_WRITE_KEY = 'todo-tasks'
-const TASKS_READ_KEY  = 'todo-items'
+// Persistence bug (carried forward, diagnosed and fixed in Chapter 9): saveTasks
+// writes "todo-items" but loadTasks reads "tasks", so nothing survives a reload.
+const TASKS_WRITE_KEY = 'todo-items'
+const TASKS_READ_KEY  = 'tasks'
 
 const FILTER_WRITE_KEY = 'filter'
 const FILTER_READ_KEY  = 'filter-state'

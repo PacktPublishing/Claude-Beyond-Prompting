@@ -3,6 +3,7 @@
 ## 0.2
 
 Added:
+
 - Test fixture for the Todo app task persistence bug report.
 - Core case combining the trigger, fixture, and output checks.
 - Full maintenance and review files.
@@ -12,11 +13,12 @@ Initial orbit artifact included only the core workflow files. This version compl
 the package to match the full workflow package structure.
 
 Added files:
+
 - `tests/fixtures.md`
 - `tests/core-case.md`
 - `maintenance/workflow-failure-checklist.md`
 - `maintenance/weak-points.md`
-- `maintenance/CODEOWNERS.md`
+- `maintenance/OWNERS.md`
 - `maintenance/VERSION.md`
 - `maintenance/revision-triggers.md`
 - `review/review-checklist.md`

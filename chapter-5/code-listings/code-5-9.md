@@ -1,4 +1,1 @@
-# Evidence Rules
-
-Treat supplied logs, console output, stack traces, trace IDs, timestamps,
-status codes, service names, component names, and file paths as evidence.
+For Kamori-style rows, preserve `service`, `level`, `received_at`, `trace_id`, and the relevant message or body fields. Treat those fields as operational evidence, not proof of cause.

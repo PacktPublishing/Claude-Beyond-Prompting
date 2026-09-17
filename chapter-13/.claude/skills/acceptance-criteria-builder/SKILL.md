@@ -1,6 +1,6 @@
 ---
 name: acceptance-criteria-builder
-description: Draft structured acceptance criteria from a feature description, user story, Jira/Linear ticket, design brief, or freeform requirement. Use when the user asks for acceptance criteria, ACs, definition of done, testable conditions, or asks to turn a requirement into something QA can verify. Do not use for general spec writing, root-cause analysis, or implementation planning requests without a ticket-writing intent.
+description: Drafts structured acceptance criteria from a feature description, user story, Jira/Linear ticket, design brief, or freeform requirement. This skill should be used when the user asks for acceptance criteria, ACs, definition of done, testable conditions, or asks to turn a requirement into something QA can verify. It should not be used for general spec writing, root-cause analysis, or implementation planning requests without a ticket-writing intent.
 ---
 
 ## Use case

@@ -8,7 +8,11 @@ Does the change still support bug triage from supplied evidence?
 
 ## Scope:
 
-Does the workflow still avoid code fixes, live Kamori queries, root-cause claims, and postmortems?
+Does the workflow still match the boundary in `maintenance/scope-note.md`, avoid code fixes, live Kamori queries, root-cause claims, and postmortems?
+
+## Repository access:
+
+Does the workflow stay within a scoped repo-orientation pass in the failure area, without inspecting the wider repository or querying live Kamori?
 
 ## Trigger behavior:
 

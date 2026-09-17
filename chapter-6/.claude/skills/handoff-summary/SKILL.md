@@ -1,6 +1,6 @@
 ---
 name: handoff-summary
-description: Draft a structured handoff document from commits, PRs, tickets, branch state, or freeform notes about work in progress. Use when the user needs to hand off work to another engineer, go on leave, end a sprint, rotate off a project, or document "where things are" for someone else to pick up. Do not use for changelog, release notes, or PR description requests without a handoff intent.
+description: Drafts a structured handoff document from commits, PRs, tickets, branch state, or freeform notes about work in progress. This skill should be used when the user needs to hand off work to another engineer, go on leave, end a sprint, rotate off a project, or document "where things are" for someone else to pick up. It should not be used for changelog, release notes, or PR description requests without a handoff intent.
 ---
 
 ## Use case

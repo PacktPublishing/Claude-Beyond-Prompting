@@ -1,6 +1,6 @@
 ---
 name: pr-summary
-description: Draft a structured pull request description from a diff, commit log, branch name, or freeform change summary. Use when the user asks to write a PR description, PR body, pull request summary, or asks what to put in a PR. Do not use for commit message drafting, code review, or bug report requests without a PR-description intent.
+description: Drafts a structured pull request description from a diff, commit log, branch name, or freeform change summary. This skill should be used when the user asks to write a PR description, PR body, pull request summary, or asks what to put in a PR. It should not be used for commit message drafting, code review, or bug report requests without a PR-description intent.
 ---
 
 ## Use case

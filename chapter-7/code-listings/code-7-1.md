@@ -1,6 +1,6 @@
 # Code 7.1: Valid prompts
 
-Prompt-level requests for the Todo app persistence bug.
+Prompt-level requests for the ToDo Mate persistence bug.
 Each assigns Claude a bounded, one-time task and keeps responsibility with the reader.
 
 ```

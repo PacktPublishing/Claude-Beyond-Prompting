@@ -1,6 +1,6 @@
 ---
 name: commit-message-helper
-description: Draft a Git commit message from a supplied diff, change summary, or list of modified files. Use when the user asks for a commit message, commit title, or commit body based on supplied change evidence. Do not use for changelog entries, release notes, or code explanation requests without a commit-writing intent.
+description: Drafts a Git commit message from a supplied diff, change summary, or list of modified files. This skill should be used when the user asks for a commit message, commit title, or commit body based on supplied change evidence. It should not be used for changelog entries, release notes, or code explanation requests without a commit-writing intent.
 ---
 
 ## Use case

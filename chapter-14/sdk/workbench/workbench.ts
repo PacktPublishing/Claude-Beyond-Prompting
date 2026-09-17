@@ -122,7 +122,7 @@ for await (const message of query({
   // here — the project's CLAUDE.md pipeline (loaded via settingSources) carries the orchestration:
   // gather -> review with persistence-reviewer -> draft with bug-ticket-from-logs -> file (gated).
   prompt:
-    'Investigate the TodoMate persistence failure where a newly added task, such as "Buy milk," ' +
+    'Investigate the ToDo Mate persistence failure where a newly added task, such as "Buy milk," ' +
     "appears in the list but disappears after reload, and file a supported bug ticket.",
   options: {
     cwd: PROJECT_ROOT,

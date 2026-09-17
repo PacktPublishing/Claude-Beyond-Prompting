@@ -32,7 +32,7 @@ export function useTasks() {
 
     saveTasks(next)
 
-    // Verify the save. loadTasks() reads from TASKS_READ_KEY ('todo-items'), which
+    // Verify the save. loadTasks() reads from TASKS_READ_KEY ('tasks'), which
     // differs from the key saveTasks() writes to — so this always returns an empty
     // list and triggers the warning below.
     const persisted = loadTasks()

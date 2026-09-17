@@ -6,7 +6,9 @@ Use it when:
 The user provides logs, symptoms, reproduction notes, branch context, or Kamori-style evidence fields.
 
 Don't use it when:
-The user wants Claude to inspect the repository, query live Kamori data, fix code, assign severity, or write a postmortem.
+The user wants Claude to inspect the repository beyond the failure area, query live Kamori data, fix code, assign severity, or write a postmortem. `maintenance/scope-note.md` holds the authoritative boundary.
+
+A short repo-orientation pass scoped to the failure area is part of the workflow.
 
 Skills this workflow uses:
 

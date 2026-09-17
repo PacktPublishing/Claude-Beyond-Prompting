@@ -1,8 +1,5 @@
-## Matching requests
+❯ Can you draft GitHub issue from this stack trace and trace ID?
 
-Use this Skill for requests such as:
-
-- “Turn these logs into a bug ticket."
-- “Create a GitHub issue from this console error and trace ID."
-- “Draft a defect report from these Kamori-style rows."
-- “Write a bug report from this stack trace and user-visible behavior."
+[todo-web] ERROR 2025-09-28T02:00:42.418Z trace=trc_51y8un  
+Task appears saved in the UI, but after refresh it disappears.  
+Console: Failed to persist task after form submit.

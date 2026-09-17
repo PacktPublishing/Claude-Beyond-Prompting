@@ -25,6 +25,7 @@ Added:
 - Test fixture for clean supplied evidence.
 - Expected-output rules defining the required shape of a reviewable result.
 - Core case combining the trigger, fixture, and output checks.
+- Trigger cases defining the activation boundary.
 
 Reason:  
 The workflow produced a plausible ticket when evidence was clean but had no formal test to confirm it. This version adds the first test structure.

@@ -5,7 +5,7 @@ reusable method applied to supplied material — not a one-off explanation, and
 not a full investigation. The stopping point is always the structured ticket.
 
 ```
-❯ Use `bug-ticket-from-logs` to turn the supplied console excerpt and reproduction
+❯ Use `bug-ticket-from-logs` to turn the supplied Kamori excerpt and reproduction
   note into a structured bug ticket. Do not inspect files or suggest a fix.
 ```
 

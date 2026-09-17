@@ -5,7 +5,7 @@ This workflow turns supplied bug evidence into a reviewable triage artifact.
 Use it for:
 
 - Bug reports based on logs, symptoms, reproduction notes and branch context.
-- A short `repo-orientation` pass to identify the relevant files and components when local repository context is available.
+- A short `repo-orientation` pass over the local repository you already have open, to identify the relevant files and components in the failure area.
 
 Don't use it for:
 

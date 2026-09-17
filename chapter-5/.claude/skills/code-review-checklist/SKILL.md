@@ -1,6 +1,6 @@
 ---
 name: code-review-checklist
-description: Produce a structured code review checklist from a diff, PR description, code snippet, or pasted change. Use when the user asks for a code review, PR review, review checklist, or asks what to check before merging. Do not use for general debugging, refactoring work, or implementation requests without a review-document intent.
+description: Produces a structured code review checklist from a diff, PR description, code snippet, or pasted change. This skill should be used when the user asks for a code review, PR review, review checklist, or asks what to check before merging. It should not be used for general debugging, refactoring work, or implementation requests without a review-document intent.
 ---
 
 ## Use case
@@ -38,12 +38,6 @@ Do not invent file paths, function names, bug descriptions, or severity ratings 
 Do not claim a finding is a confirmed bug when the evidence only suggests a risk.
 
 Do not turn the checklist into a pull request comment thread or commit. If the user wants that, ask whether they want a separate step.
-
-# Code Review Checklist
-
-Use this Skill when the user provides a diff, PR body, code snippet, or change description and asks for a review checklist, review document, or a summary of what to check before merging.
-
-Do not use this Skill when the user asks for a full code rewrite, a debugging investigation, an architectural design, or a refactoring plan unless the user separately asks for that work.
 
 ## Supporting knowledge
 

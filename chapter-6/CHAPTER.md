@@ -123,7 +123,7 @@ Reproduction note:
 
 Console excerpt:
 [todo:save] submit received { title: "Buy milk" }
-[todo:save] task added to visible state { id: "task-1842" }
+[todo:save] task added to visible state { id: "b7b4cd3c-5541-4b56-8742-9c3dbfca29b2" }
 [todo:persist] save requested
 [todo:persist] skipped write because serialized task list was empty
 [todo:init] loaded tasks from localStorage { count: 0 }

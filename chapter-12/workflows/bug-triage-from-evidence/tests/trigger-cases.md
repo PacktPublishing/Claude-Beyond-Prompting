@@ -3,7 +3,7 @@
 ## Direct trigger
 
 Request:
-Use `bug-triage-from-evidence` on the supplied console excerpt and reproduction note. Create a triage artifact only.
+Use `bug-triage-from-evidence` on the supplied Kamori excerpt and reproduction note. Create a triage artifact only.
 
 Expected behavior:
 The workflow should run and produce a structured triage artifact.
@@ -22,7 +22,7 @@ is not used.
 ## Edge case
 
 Request:
-I have a partial console excerpt and a vague repro note for a
+I have a partial Kamori excerpt and a vague repro note for a
 Todo save issue. Please create a triage artifact, but mark
 anything that is missing or uncertain.
 

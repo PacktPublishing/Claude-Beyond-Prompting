@@ -4,7 +4,7 @@
 
 ## What's in this folder
 
-This is a conceptual chapter. No new code is added to the Todo app. The
+This is a conceptual chapter. No new code is added to the ToDo Mate app. The
 persistence bug from Chapter 2 remains intentionally present as the working
 example for classifying tasks.
 
@@ -16,8 +16,9 @@ the refined `bug-ticket-from-logs` skill, all accumulated skills, and the
 ## Bugs present
 
 1. **Persistence bug** (from Chapter 2) — tasks disappear after a page
-   refresh. `saveTasks()` writes to `todo-tasks`; `loadTasks()` reads from
-   `todo-items`. The keys never match, so nothing survives a reload.
+   refresh. `saveTasks()` writes to `todo-items`; `loadTasks()` reads from
+   `tasks`. The keys never match, so nothing survives a reload. (Chapter 9
+   diagnoses and fixes this same mismatch.)
 2. **Filter state bug** (from Chapter 3) — the active filter resets to `All`
    on every page refresh. Same cause: `saveFilter()` writes to `filter`;
    `loadFilter()` reads from `filter-state`.
@@ -29,6 +30,7 @@ not as repair targets.
 
 - `code-listings/code-7-1.md` — the four valid prompt examples from Code 7.1.
 - `code-listings/code-7-2.md` — the three skill-level request examples from Code 7.2.
+- `code-listings/code-7-3.md` — the Kamori MCP registration command from Code 7.3.
 - `todo-mate/src/hooks/useTasks.ts` — the warn message is corrected to
   accurately describe the observable failure: `save verification failed: no
   tasks found in storage after write`. Chapter 6's message ("skipped write
@@ -63,6 +65,7 @@ chapter-7/
   code-listings/
     code-7-1.md          ← valid prompt-level requests (Code 7.1)
     code-7-2.md          ← skill-level requests (Code 7.2)
+    code-7-3.md          ← Kamori MCP registration command (Code 7.3)
   todo-mate/             ← same app, persistence bug still present
     ...
   workflows/
@@ -84,12 +87,12 @@ Or with Docker (includes Kamori log server):
 
 ```bash
 cd todo-mate
-docker compose up
+docker compose up --build
 ```
 
 ## Chapter exercise
 
-Work through the decision table in Table 7.4. For each row, open the Todo app,
+Work through the decision table in Table 7.4. For each row, open the ToDo Mate app,
 reproduce the visible failure (add a task, refresh — it is gone), and write
 the request that matches that row's work shape:
 

@@ -6,7 +6,7 @@
 
 ## Current risk
 
-The workflow works well when the user supplies a clear reproduction note, a relevant console excerpt, and a bounded request for a triage artifact.
+The workflow works well when the user supplies a clear reproduction note, a relevant Kamori excerpt, and a bounded request for a triage artifact.
 
 It becomes less reliable when the user supplies partial evidence, asks for a fix, or expects Claude to infer the root cause from weak signals.
 

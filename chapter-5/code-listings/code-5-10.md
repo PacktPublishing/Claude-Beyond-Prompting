@@ -1,3 +1,1 @@
-Preserve exact values when they help another person search, reproduce, or
-verify the issue. Do not paraphrase trace IDs, timestamps, error names,
-status codes, or quoted messages.
+Do not query Kamori, search the repository, run tests, or inspect source files from this Skill. If that work is needed, name it as a separate investigation step.
