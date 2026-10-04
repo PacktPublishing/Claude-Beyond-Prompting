@@ -4,7 +4,7 @@ import { logger } from '../utils/logger'
 // Chapter 9 seeds two persistence bugs the agent uncovers with gather → act → verify:
 //   1. Key mismatch — saveTasks writes "todo-items", loadTasks reads "tasks".
 //   2. Property mismatch — loadTasks maps item.title, but stored tasks carry .text.
-// The storage_write / storage_read events below are what Kamori records (Code 9.3).
+// The storage_write / storage_read events below are what Kamori records (Code 9.6).
 const STORAGE_KEY = "todo-items";
 const FILTER_KEY = 'filter'
 

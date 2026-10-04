@@ -34,6 +34,7 @@ Added files:
 - `tests/fixtures.md`
 - `tests/expected-output.md`
 - `tests/core-case.md`
+- `tests/trigger-cases.md`
 
 ## 0.1
 

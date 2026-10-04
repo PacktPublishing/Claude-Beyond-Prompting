@@ -35,9 +35,9 @@ for the loop to have something to fix.
 The `allowedTools` map one-to-one onto the movements of the loop, so the code reads as the
 chapter reads:
 
-- **Gather** — `Grep` / `Glob` (the SDK form of Code 9.1's `rg "localStorage" src`) and `Read`
-  (inspecting `taskStore.ts`, Code 9.2).
-- **Act** — `Edit` (the smallest change, Code 9.4 then Code 9.6).
+- **Gather** — `Grep` / `Glob` (the SDK form of Code 9.3's `rg "localStorage" src`) and `Read`
+  (inspecting `taskStore.ts`, Code 9.5).
+- **Act** — `Edit` (the smallest change, Code 9.7 then Code 9.9).
 - **Verify** — `Bash` reruns the app at runtime (build/run), so verification happens **inside**
   the loop the way the chapter argues, not as a code-only check afterward.
 

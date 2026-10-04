@@ -96,7 +96,10 @@ for the loop to have something to fix.
   are carried. The `bug-triage-from-evidence` workflow depends on `acceptance-criteria-builder`,
   `bug-ticket-from-logs`, `handoff-summary`, and `repo-orientation` — all present in the 8, so the
   "a workflow needs all its skills" rule is satisfied.
-- `workflows/` — all 8 workflow packages, byte-identical.
+- `workflows/` — all 8 workflow packages carried forward. 7 are byte-identical to Chapter 9;
+  `bug-triage-from-evidence` has doc-only edits in its supporting files (`README.md`, `maintenance/`,
+  `review/`, `tests/`) — its `WORKFLOW.md` and `VERSION.md` (0.3) are unchanged, so the workflow's
+  behavior and its skill dependencies are identical.
 - `todo-mate/` — the whole app, byte-identical **except** `package.json` (version bumped to
   `v1.0.0-chapter-10`) and one-line comments in `src/store/taskStore.ts` and `src/App.tsx` (stale
   "Code 9.3" references removed). The seeded bug, the Kamori logging, and `rg "localStorage" src`

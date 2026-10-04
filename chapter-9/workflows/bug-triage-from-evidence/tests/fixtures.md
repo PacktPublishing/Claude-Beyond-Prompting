@@ -4,7 +4,7 @@
 
 ### Context:
 
-Todo app, chapter-8 branch. User reports that a task appears after clicking Add, but disappears after refreshing the page.
+Todo app, chapter-8 folder. User reports that a task appears after clicking Add, but disappears after refreshing the page.
 
 ### Reproduction note:
 

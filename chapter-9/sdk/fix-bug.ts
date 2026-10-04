@@ -35,9 +35,9 @@ for await (const message of query({
   options: {
     cwd: APP_ROOT,
     // The tools the loop is allowed to use — one per movement of the loop:
-    //   GATHER  — Grep/Glob are the SDK equivalent of Code 9.1's `rg "localStorage" src`;
-    //             Read inspects taskStore.ts (Code 9.2), following the code path.
-    //   ACT     — Edit applies the smallest change (Code 9.4, then Code 9.6).
+    //   GATHER  — Grep/Glob are the SDK equivalent of Code 9.3's `rg "localStorage" src`;
+    //             Read inspects taskStore.ts (Code 9.5), following the code path.
+    //   ACT     — Edit applies the smallest change (Code 9.7, then Code 9.9).
     //   VERIFY  — Bash reruns the app at runtime (npm run build / dev), so verification
     //             happens INSIDE the loop, exactly as the chapter argues — not a code-only
     //             check afterward. This is why Bash is granted here.
