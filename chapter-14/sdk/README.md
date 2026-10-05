@@ -1,90 +1,119 @@
-# `chapter-13/sdk/` — Optional TypeScript Companion
+# `chapter-14/sdk/` — Optional TypeScript Companion
 
 **Last verified against Agent SDK (TypeScript) `@anthropic-ai/claude-agent-sdk@0.3.207` (July 2026).**
 
-This folder is **optional**. Chapter 13 is about **connected reach**: the workflow now needs
-evidence that lives outside its reachable environment. Its "From Markdown to Code" pointer shows
-that the connection the CLI declares in `.mcp.json` is, in the Agent SDK, a single option —
-`mcpServers` — while the rest of the gather → act → verify loop is unchanged.
+This folder is **optional**. Chapter 14 assembles the accumulated capabilities into one supervised
+**workbench**. Its new "From Markdown to Code" piece is the workbench's single **external-state**
+action: filing a validated ticket into the write-capable **rcooni** tracker behind a two-layer
+approval boundary. The CLI expresses that boundary with a `PreToolUse` hook (`.claude/settings.json`
++ `.claude/hooks/validate-rcooni-ticket.mjs`) plus the interactive approval prompt; the Agent SDK
+expresses the **same** boundary with two options — and neither may be `dontAsk`.
 
-This `sdk/` track holds four files (the Chapter 13 twin plus the three carried forward):
+This `sdk/` track holds the Chapter 14 twin plus the four files carried forward:
 
 | File | Chapter twin | What it shows |
 | --- | --- | --- |
-| `kamori-investigation.ts` | The connected investigation (the Kamori subhead / Code 13.4–13.7) | The harness **crossing a system boundary**: `mcpServers` wires the Kamori log store into GATHER, so the agent queries live runtime evidence and correlates it with the repository — localizing **both** of Bug 3's faults (the key mismatch and the `mapped_text_missing` blank render) into a supported finding. |
+| `rcooni-filing.ts` | The gated external write (Code 14.x / the `PreToolUse` hook + approval) | The workbench's **single write**: `mcpServers` connects the write-capable rcooni server, but `create_issue` is gated by two SDK options — a `PreToolUse` hook (Layer 1) and `canUseTool` (Layer 2) — and a per-run `idempotency_key`. |
+| `kamori-investigation.ts` | The connected investigation (carried from Ch13) | The harness **crossing a system boundary**: `mcpServers` wires the Kamori log store into GATHER, correlating live runtime evidence with the repository into a supported finding. |
 | `validate-ticket.ts` | "From Markdown to Code" (Ch12: `allowedTools` + `permissionMode: "dontAsk"`) | The tool-backed **validation** step under a pre-approved, everything-else-denied boundary. |
 | `bug-ticket-from-logs.ts` | The `query({...})` snippet + the `bug-ticket-from-logs` skill (Ch11) | The harness **loading this repository's control plane**: `settingSources` + `skills: "all"`. |
 | `fix-bug.ts` | The gather → act → verify loop (Ch9/10) | The **same harness** driving the loop against the ToDo Mate app. |
 
-## The one option that adds reach (`kamori-investigation.ts`)
+The two mock servers (`mock-rcooni-server.ts`, `mock-kamori-server.ts`) keep the connected files
+runnable offline. The `workbench/` subfolder assembles all of the above into the **whole** pipeline
+in one `query({ ... })` — see its own [`workbench/README.md`](./workbench/README.md).
+
+## The two options that gate the write (`rcooni-filing.ts`)
 
 ```ts
 query({
-  prompt, // "Investigate why a completed task disappears after a reload…"
+  prompt, // "Read the validated ticket and file it into rcooni with create_issue…"
   options: {
-    mcpServers: { kamori: { type: "http", url, headers } }, // connect the outside world
-    allowedTools: [
-      "Read", "Grep", "Glob",              // repository evidence (local reach)
-      "mcp__kamori__search_logs",           // runtime evidence (connected reach)
-      "mcp__kamori__get_log",
-      "mcp__kamori__trace_logs",
-      "mcp__kamori__list_services",
-    ],
-    permissionMode: "dontAsk",             // observational: no Edit, no Bash
+    mcpServers: { rcooni },           // connect the write-capable server (one option, like Kamori)
+    allowedTools: ["Read"],           // pre-approve ONLY reading the ticket — NOT the write
+    permissionMode: "default",        // the unlisted write is not auto-allowed; it reaches the gate
+    hooks: {
+      PreToolUse: [{                  // LAYER 1 — the deterministic invariant
+        matcher: "mcp__rcooni__create_issue",
+        hooks: [/* run the Chapter 12 validator; deny the write unless the ticket passes */],
+      }],
+    },
+    canUseTool: async (toolName, toolInput) => {
+      // LAYER 2 — human judgment. Only reached once the invariant holds.
+      // On approval, stamp the per-run idempotency_key so retries dedupe to one ticket.
+    },
   },
 });
 ```
 
-- **`mcpServers`** is the whole connection: a name, a transport, and where the external server
-  lives. The SDK manages the MCP client inside the host; Kamori keeps running as an external
-  service with its own data. This is the chapter's point made runnable — *the loop did not change;
-  only the sources available to GATHER did.*
-- **`allowedTools`** now spans two sources — the repository (`Read`/`Grep`/`Glob`) and the connected
-  log store (`mcp__kamori__*`). Both are read-only.
-- **`permissionMode: "dontAsk"`** denies anything unlisted. **Connection is not consequence**:
-  querying Kamori crosses a boundary but changes nothing. If the finding leads to a fix, the
-  Chapter 12 action boundaries govern that separate step.
+- **`mcpServers: { rcooni }`** is the whole connection — the same one option as the Kamori
+  connection, but this server **writes**. The SDK manages the MCP client inside the host; rcooni
+  keeps running as an external service with its own state.
+- **`mcp__rcooni__create_issue` is deliberately absent from `allowedTools`.** `allowedTools`
+  auto-allows (skips the prompt); listing the write would collapse the two layers into one. Only
+  `Read` is pre-approved, so the write falls through to the hook and then `canUseTool`.
+- **Layer 1 — `hooks.PreToolUse`** reruns the canonical Chapter 12 validator
+  (`workflows/bug-triage-from-evidence/check-required-ticket-fields.ts`) on the ticket body and
+  **denies** the write unless it passes. Mechanical eligibility, not approval.
+- **Layer 2 — `canUseTool`** stops and asks a person before the write runs. On approval it stamps a
+  code-generated per-run `idempotency_key` (a UUID) onto the write, so every attempt in one run
+  dedupes to a single ticket while a fresh run files a new one. The key is generated in code — not
+  by the model — because a stable-across-retry identifier is exactly what a model can't reliably
+  produce.
+- **`permissionMode: "default"`, never `"dontAsk"`.** `dontAsk` is for the read-only Kamori path
+  (connection is not consequence); this external write is the deliberate opposite end of the
+  consequence ladder.
+
+By default `TICKET_PATH` points at a **valid** ticket (`artifacts/generated/bug-ticket-filed.md`),
+so the script demonstrates the happy path: hook passes → human approves → filed → audit URL. Point
+it at the deliberately-failing `artifacts/generated/bug-ticket.md` to watch Layer 1 deny the write
+before it ever reaches a human.
 
 ### Local or remote is deployment, not architecture
 
-By default `kamori-investigation.ts` connects to the **local Dockerized Kamori** — the same
-`http://localhost:3111/mcp` the project declares in `.mcp.json`. Point `KAMORI_MCP_URL` at a shared
-or remote server (with `KAMORI_MCP_TOKEN` for bearer auth) and the option shape is identical; the
-Kamori tools keep the same names. If neither is running, the file falls back to the **in-process
-mock** in `mock-kamori-server.ts` so the connected shape stays runnable offline. A local container
-is still an *external* MCP server from the host's point of view — process locality does not change
-the client/server roles.
+By default `rcooni-filing.ts` connects to the **local Dockerized rcooni** — the same
+`http://localhost:3121/mcp` the project declares in `.mcp.json`. Set `RCOONI_MCP_URL` to point
+elsewhere (with `RCOONI_MCP_TOKEN` for bearer auth) and the option shape is identical; the
+`create_issue` tool keeps its name. If neither is running, the file falls back to the **in-process
+mock** in `mock-rcooni-server.ts` so the filing shape stays runnable offline.
 
-`mock-kamori-server.ts` uses the SDK's in-process **`sdk`** transport (`createSdkMcpServer` +
-`tool`) and serves ToDo Mate Bug 3 fixtures for **both** faults: fault 1 (tasks vanish because
-writes land on `write_key: "todo-items"` while reads come from `read_key: "tasks"`) and fault 2
-(after the key is aligned, rows load but render blank — `mapped_text_missing: 1`, from a later
-pre-seeded reload). The runtime rows are *evidence*, not a verdict — the investigation still has to
-correlate them with `todo-mate/src/store/taskStore.ts`.
+`mock-rcooni-server.ts` uses the SDK's in-process **`sdk`** transport (`createSdkMcpServer` +
+`tool`) and, unlike the read-only Kamori mock, **accepts a write**: a single `create_issue` into an
+in-memory array that returns `{ id, url, status, created_at }` (e.g.
+`http://localhost:3120/issues/ISSUE-1`). It honours `idempotency_key` (a matching key returns the
+existing issue). A local mock softens the real external-state properties the consequence rung is
+about — credentials, rate limits, network failure, irreversible public side effects — so name them
+even though the mock doesn't enforce them (the Chapter 14 honesty caveat).
 
 ## Setup
 
 ```bash
-cd chapter-13/sdk
+cd chapter-14/sdk
 npm install
 export ANTHROPIC_API_KEY=your-api-key   # the SDK reads this from the environment
 
-# Optional — talk to a real Kamori instead of the in-process mock:
+# Optional — talk to a real rcooni / Kamori instead of the in-process mocks:
+# export RCOONI_MCP_URL=http://localhost:3121/mcp
+# export RCOONI_MCP_TOKEN=your-token      # only if the deployment requires auth
 # export KAMORI_MCP_URL=http://localhost:3111/mcp
-# export KAMORI_MCP_TOKEN=your-token     # only if the deployment requires auth
+# export KAMORI_MCP_TOKEN=your-token
+# export RCOONI_AUTO_APPROVE=1            # approve the write without an interactive prompt (demos/CI)
 ```
 
 ## Run
 
 ```bash
+npm run rcooni-filing          # file a validated ticket into rcooni behind the two-layer gate
 npm run kamori-investigation   # connected investigation: repo + Kamori evidence -> supported finding
 npm run validate-ticket        # runs the deterministic validator under a bounded tool set
 npm run bug-ticket             # loads this repo's CLAUDE.md + skills, drafts a bug ticket (read-only)
 npm run fix-bug                # drives the gather -> act -> verify loop against ../todo-mate
 ```
 
-The inline comments in each file label each line with the Chapter 13 concept it reflects
-(connected reach, reach vs consequence, local vs remote deployment, evidence correlation).
+For the whole pipeline assembled in one call (gather → review → draft → validate → human → file),
+see `workbench/workbench.ts` and its README. The inline comments in each file label every line with
+the Chapter 14 concept it reflects (the two-layer write boundary, reach vs consequence,
+idempotency, local vs remote deployment, reused project settings and skills).
 
 ## Obsolescence
 

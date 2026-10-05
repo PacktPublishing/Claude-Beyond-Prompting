@@ -1,9 +1,9 @@
 {
   "name": "agent-sdk-path",
-  "version": "1.0.0-chapter-13",
+  "version": "1.0.0-chapter-14",
   "private": true,
   "type": "module",
-  "description": "Optional TypeScript companion for Chapter 13. Connected investigation driven from code: kamori-investigation.ts wires the Kamori log store into a gather -> correlate loop via one mcpServers option, gathering runtime evidence alongside repository evidence (mock-kamori-server.ts keeps it runnable offline). Carried forward from Ch12: validate-ticket.ts (allowedTools + permissionMode), bug-ticket-from-logs.ts (settingSources + skills), fix-bug.ts (the gather -> act -> verify loop).",
+  "description": "Optional TypeScript companion for Chapter 14. The accumulated capabilities assembled into one supervised workbench, driven from code: rcooni-filing.ts files the validated ticket into the write-capable rcooni issue tracker via one mcpServers option, crossing the external-state boundary behind a two-layer gate (mock-rcooni-server.ts keeps it runnable offline). Carried forward: kamori-investigation.ts (Ch13 connected investigation via mcpServers; mock-kamori-server.ts), validate-ticket.ts (Ch12 allowedTools + permissionMode), bug-ticket-from-logs.ts (Ch11 settingSources + skills), fix-bug.ts (the gather -> act -> verify loop).",
   "scripts": {
     "kamori-investigation": "tsx kamori-investigation.ts",
     "rcooni-filing": "tsx rcooni-filing.ts",
