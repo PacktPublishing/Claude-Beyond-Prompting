@@ -4,4 +4,4 @@ Prefer small, readable React components — one component per file under `src/co
 
 Don't scatter storage calls through components or hide them behind unrelated helpers.
 
-Keep backend log entries structured. Each log line carries `service`, `level`, `message`, and `details` — Kamori queries depend on these fields, so don't rename or reword them casually.
+Keep backend log entries structured. Each log line carries `service`, `level`, `message`, and `trace_id` — Kamori queries depend on these fields, so don't rename or reword them casually.

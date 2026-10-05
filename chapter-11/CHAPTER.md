@@ -18,14 +18,16 @@ The reader should have completed Chapters 1–10 before working through this cha
 
 ## How to run
 
-From this folder:
+All npm and Docker commands run from `todo-mate/` (that is where `package.json` and
+`docker-compose.yml` live), not the chapter root:
 
 ```
+cd todo-mate
 docker compose up --build
 ```
 
-Then open the ToDo Mate application at http://localhost:5173. When you run Claude Code from this
-folder (`cd chapter-11 && claude`), the harness loads `chapter-11/CLAUDE.md` and
+Then open the ToDo Mate application at http://localhost:5173. When you run Claude Code from the
+chapter root (`cd chapter-11 && claude`), the harness loads `chapter-11/CLAUDE.md` and
 `chapter-11/.claude/` into every session before any prompt.
 
 ## The main artifact — `CLAUDE.md`
@@ -37,9 +39,9 @@ a Claude Code control-plane artifact, not app code, so it does not live inside `
 
 | Listing | Section | What it encodes (the rule the code cannot explain) |
 | --- | --- | --- |
-| Code 11.1 | `# TodoMate` | Names the load-bearing parts: Vite/React/TS frontend, localStorage persistence, Express backend, Kamori logging. |
-| Code 11.2 | `## Project conventions` | Component/hook layout; **all** localStorage access lives in `src/store/taskStore.ts`; structured Kamori log fields (`service`, `level`, `message`, `details`) must not be renamed. |
-| Code 11.3 | `## Testing expectations` | No test suite yet: run `npm run build`, exercise with `npm run dev`, or `docker compose up --build` for backend/logging; state the check, or name the human check if none was possible. |
+| Code 11.1 | `# ToDo Mate` | Names the load-bearing parts: Vite/React/TS frontend, localStorage persistence, Express backend, Kamori logging. |
+| Code 11.2 | `## Project conventions` | Component/hook layout; **all** localStorage access lives in `src/store/taskStore.ts`; structured Kamori log fields (`service`, `level`, `message`, `trace_id`) must not be renamed. |
+| Code 11.3 | `## Testing expectations` | No test suite yet; all npm/Docker commands run from `todo-mate/`: `cd todo-mate` then `npm run build`, exercise with `npm run dev` (and a browser-capable tool when the UI changes), or `docker compose up --build` when the change touches logging; state the check, or name the human check if none was possible. |
 | Code 11.4 | `## Editing boundaries` | Ask before touching dependencies, Docker/Vite config, localStorage key names, or `/api/tasks` shape; fix only what was asked. |
 | Code 11.5 | `## Communication` | Handoff: files changed + why + checks run; state suspected root cause before a fix; reviewer note for PRs. |
 
