@@ -21,17 +21,23 @@ This `sdk/` track holds three files:
 query({
   prompt,
   options: {
-    allowedTools: ["Bash", "Read"],   // run the validator + read the ticket — nothing else
     permissionMode: "dontAsk",        // deny everything else outright, do not prompt
+    allowedTools: [
+      "Read",                         // read the ticket and the validator's output
+      "Bash(node workflows/bug-triage-from-evidence/check-required-ticket-fields.ts *)", // scoped to the validator
+    ],
+    disallowedTools: ["Write", "Edit", "WebFetch", "WebSearch", "Agent"], // remove state-changing + external-reach tools
   },
 });
 ```
 
-- **`allowedTools`** pre-approves exactly the tools the validation step needs (`Bash` to run
-  `check-required-ticket-fields.ts`, `Read` to read the ticket and its output). They run without
-  prompting the agentic engineer.
-- **`permissionMode: "dontAsk"`** denies everything else — no `Edit`, no external-state tools. The
-  model cannot revise the ticket here; revision is the workflow's next, separate, bounded step.
+- **`allowedTools`** pre-approves exactly the calls the validation step needs: `Read` to read the
+  ticket and its output, and a `Bash` rule **scoped to the exact validator command** so only
+  `check-required-ticket-fields.ts` runs — a bare `Bash` entry would pre-approve every shell command.
+  Listed calls run without prompting the agentic engineer.
+- **`permissionMode: "dontAsk"`** denies anything else that would otherwise prompt, and
+  **`disallowedTools`** removes the state-changing and external-reach tools outright. The model
+  cannot revise the ticket here; revision is the workflow's next, separate, bounded step.
 
 Together these enforce, in code, the boundary the **action contract** (Table 12.1) states in prose.
 As the chapter notes, moving a filesystem-based skill into an SDK run does **not** transfer its access

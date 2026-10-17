@@ -33,7 +33,7 @@ Each chapter folder contains a `todo-mate/` subfolder with the runnable applicat
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) v20 or later
+- [Node.js](https://nodejs.org/) v24 or later
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 - [Claude Code](https://claude.ai/code)
 

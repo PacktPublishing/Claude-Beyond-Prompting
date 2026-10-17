@@ -1,6 +1,6 @@
 # Version
 
-Current version: 0.3
+Current version: 0.5
 
 Applies to:
 Supplied-evidence bug triage for the Todo app.

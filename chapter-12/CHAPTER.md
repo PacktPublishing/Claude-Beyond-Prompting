@@ -33,7 +33,7 @@ The reader should have completed Chapters 1–11 before working through this cha
 | `artifacts/generated/bug-ticket.md` | **Code 12.1** (1:1) | The generated, not-yet-ready ticket the validator is run against (empty Evidence, placeholder Expected behavior). |
 | `workflows/release-note/{output-contract.md, check-required-release-note-fields.ts}` + WORKFLOW.md step | validate-release-notes example | The same pattern applied to a second artifact (`artifacts/generated/pr-summary.md`). |
 | `sdk/validate-ticket.ts` | "From Markdown to Code" (`allowedTools` + `permissionMode: "dontAsk"`) | The SDK twin of the validation step: run the validator under a pre-approved, everything-else-denied tool boundary. |
-| `code-listings/code-12.1.md … code-12.8.md` | Code 12.1–12.8 | The chapter's listings, verbatim (source of truth). |
+| `code-listings/code-12.1.md … code-12.11.md` | Code 12.1–12.11 | The chapter's listings, verbatim (source of truth). |
 
 ## How to run
 
