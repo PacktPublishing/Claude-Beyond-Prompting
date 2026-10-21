@@ -1,10 +1,4 @@
-> What services are currently logging to Kamori?
+$ claude mcp list
+Checking MCP server health…
 
-⏺ kamori - list_services (MCP)
-⎿  todo-api
-todo-web
-
-⏺ Two services are currently logging to Kamori:
-
-- todo-api — the Express backend
-- todo-web — the Vite + React frontend
+kamori: http://localhost:3111/mcp (HTTP) - ⏸ Pending approval (run `claude` to approve)

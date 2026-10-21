@@ -14,6 +14,8 @@
  *       options: {
  *         mcpServers: { kamori: { type: "http", url, headers } },
  *         allowedTools: [ ...repo tools, "mcp__kamori__search_logs", ... ],
+ *         disallowedTools: [ "Write", "Edit", "Bash", ... ],
+ *         permissionMode: "dontAsk",
  *       },
  *     })
  *
@@ -24,16 +26,16 @@
  * is the broader idea.
  *
  * CONNECTION IS NOT CONSEQUENCE. Querying Kamori crosses a boundary but stays observational:
- * this run grants only read/search tools and denies everything else (permissionMode). No
- * Edit, no Bash — the connection changes REACH, not what the step may change. If the finding
+ * this run grants only read/search tools, removes write/execute/web tools (disallowedTools),
+ * and denies everything else (permissionMode). No Edit, no Bash — the connection changes
+ * REACH, not what the step may change. If the finding
  * leads to a fix, the Chapter 12 action boundaries govern that separate, later step.
  *
- * LOCAL OR REMOTE IS DEPLOYMENT, NOT ARCHITECTURE. By default this file connects to the
- * local Dockerized Kamori (the same http://localhost:3111/mcp the project declares in
- * .mcp.json). Set KAMORI_MCP_URL to point at a shared/remote server instead — the option
- * shape is identical, and the Kamori tools keep the same names either way. If neither is
- * running, it falls back to the in-process mock server in `mock-kamori-server.ts` so the
- * connected shape stays runnable offline. A local container is still an *external* MCP
+ * LOCAL OR REMOTE IS DEPLOYMENT, NOT ARCHITECTURE. Set KAMORI_MCP_URL to the local Dockerized
+ * Kamori (the same http://localhost:3111/mcp the project declares in .mcp.json) or to a
+ * shared/remote server — the option shape is identical, and the Kamori tools keep the same
+ * names either way. Without KAMORI_MCP_URL, it falls back to the in-process mock server in
+ * `mock-kamori-server.ts` so the connected shape stays runnable offline. A local container is still an *external* MCP
  * server from the host's point of view; process locality does not change the client/server
  * roles.
  *
@@ -71,7 +73,7 @@ const kamori = kamoriUrl
 for await (const message of query({
   // THE INVESTIGATION-DRIVEN TASK. The prompt states a symptom and a boundary, not a tool
   // sequence — each observation decides the next query. This is the same request the chapter
-  // makes at the CLI (Code 13.4): repository evidence permits hypotheses; runtime evidence
+  // makes at the CLI (Code 13.5): repository evidence permits hypotheses; runtime evidence
   // from Kamori is what establishes which one actually occurred. ToDo Mate Bug 3 has TWO
   // independent faults, and the runtime evidence for both already lives in Kamori — the second
   // only shows up in a later reload after the storage key was aligned.
@@ -112,8 +114,13 @@ for await (const message of query({
       "mcp__kamori__get_log", // read one representative event in full
       "mcp__kamori__trace_logs", // reconstruct the request chain by trace_id
     ],
+    // REMOVE WHAT THE RUN DOESN'T NEED. Nothing here writes, executes, or reaches the web,
+    // so these tools are taken out of the run entirely — the same list as Chapter 12.
+    disallowedTools: ["Write", "Edit", "Bash", "WebFetch", "WebSearch", "Agent"],
     // Deny anything unlisted outright instead of prompting — the Chapter 12 boundary, carried
     // forward: a connected capability is still bounded by the tool set the run grants.
+    // A Kamori tool left off allowedTools is denied as well, without a prompt, so extend the
+    // list when the investigation needs another tool.
     permissionMode: "dontAsk",
   },
 })) {

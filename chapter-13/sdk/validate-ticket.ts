@@ -11,19 +11,24 @@
  *     query({
  *       prompt,
  *       options: {
- *         allowedTools: [...],
+ *         cwd, settingSources,
  *         permissionMode: "dontAsk",
+ *         allowedTools: ["Read", "Bash(... the validator command ...)"],
+ *         disallowedTools: ["Write", "Edit", ...],
  *       },
  *     })
  *
- * - allowedTools PRE-APPROVES exactly the tools this step needs — here, reading the generated
- *   ticket and running the validator — so they run without prompting the agentic engineer.
- * - permissionMode: "dontAsk" DENIES everything else outright instead of prompting.
+ * - allowedTools PRE-APPROVES the calls this step needs (reading the ticket, running the validator),
+ *   so they run without prompting the agentic engineer. It marks which calls are approved, not which
+ *   tools exist.
+ * - permissionMode: "dontAsk" denies anything that would otherwise prompt. Read-only tools such as
+ *   Read or Glob still run whether or not they are listed.
+ * - disallowedTools removes a tool completely. Bash is SCOPED to the exact validator command; a bare
+ *   "Bash" entry would pre-approve every shell command.
  *
- * Together they enforce, in code, the same boundary the action contract (Table 12.1) states in
- * prose: the listed tools are allowed, all others are blocked. "Moving a filesystem-based skill
- * into an SDK-backed workflow doesn't transfer its access boundary" — the code that starts the
- * run must grant the tools explicitly, which is what this file does.
+ * Together these enforce, in code, the same boundary the action contract (Table 12.1) states in prose.
+ * "Moving a filesystem-based skill into an SDK-backed workflow doesn't transfer its access boundary":
+ * the code that starts the run must grant the tools explicitly, which is what this file does.
  *
  * CONSEQUENCE LADDER (Figure 12.1): this run stays at LOCAL EXECUTION. Read + Bash only; no Edit,
  * no external-state tools. The validator observes; it never files the ticket or edits source.
@@ -32,7 +37,7 @@
  * a PreToolUse hook can inspect the Bash command before it runs, a PostToolUse hook can inspect the
  * validator's result. This companion uses the two headline options; the hooks are the next layer.
  *
- * Run:  npm run validate-ticket   (from this chapter-12/sdk/ folder, with ANTHROPIC_API_KEY set)
+ * Run:  npm run validate-ticket   (from this chapter-13/sdk/ folder, with ANTHROPIC_API_KEY set)
  */
 import { query } from "@anthropic-ai/claude-agent-sdk";
 
@@ -53,14 +58,24 @@ for await (const message of query({
     "validator states them. Do not edit the ticket or invent evidence.",
   options: {
     cwd: PROJECT_ROOT,
-    // THE TWO OPTIONS THAT DO THE WORK. Only the tools this bounded step needs:
-    //   Bash — run the validator command (the local-execution action);
-    //   Read — read the generated ticket / the validator's output.
-    allowedTools: ["Bash", "Read"],
-    // Everything else is denied outright, not prompted — the SDK form of "where must the workflow
-    // stop for human review" from the action contract. No Edit tool means the model cannot revise
-    // the ticket here; revision is the workflow's next, separate, bounded step.
+    // Load the user and project settings for this run.
+    settingSources: ["user", "project"],
+    // Deny anything that would otherwise prompt. An unlisted tool that needs a decision is refused,
+    // not queued. This is the SDK form of "where must the workflow stop for human review" from the
+    // action contract. Read-only tools (Read, Glob) still run regardless.
     permissionMode: "dontAsk",
+    // Pre-approve only what this bounded step needs:
+    //   Read     — read the generated ticket / the validator's output;
+    //   Bash(...) — SCOPED to the exact validator command. A bare "Bash" entry would pre-approve
+    //               every shell command, so we scope it to the script.
+    allowedTools: [
+      "Read",
+      "Bash(node workflows/bug-triage-from-evidence/check-required-ticket-fields.ts *)",
+    ],
+    // Remove the state-changing and external-reach tools outright. allowedTools pre-approves calls;
+    // disallowedTools is what takes a tool away. No Edit means the model cannot revise the ticket
+    // here; revision is the workflow's next, separate, bounded step.
+    disallowedTools: ["Write", "Edit", "WebFetch", "WebSearch", "Agent"],
   },
 })) {
   // The result is the OBSERVATION the workflow acts on (Code 12.3 / 12.6): the pass/fail block and

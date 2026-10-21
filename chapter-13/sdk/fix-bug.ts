@@ -40,14 +40,14 @@
  *
  * Optional companion track; the book introduces the SDK from Part III. Safe to ignore until then.
  *
- * Run:  npm run fix-bug   (from this chapter-12/sdk/ folder, with ANTHROPIC_API_KEY set)
+ * Run:  npm run fix-bug   (from this chapter-13/sdk/ folder, with ANTHROPIC_API_KEY set)
  */
 import { query } from "@anthropic-ai/claude-agent-sdk";
 
 // SCOPED ACCESS — a background agent "runs at the repository level." Pointing cwd at
 // the ToDo Mate app is what gives this surface the repository access an IDE agent has;
 // the difference is nobody approves each step as it runs.
-// (This file lives at chapter-12/sdk/, the app at chapter-12/todo-mate/.)
+// (This file lives at chapter-13/sdk/, the app at chapter-13/todo-mate/.)
 const APP_ROOT = new URL("../todo-mate", import.meta.url).pathname;
 
 // THE BACKGROUND SURFACE, MADE OF ONE CALL. This single `query({ prompt, options })`

@@ -3,10 +3,6 @@
     "kamori": {
       "type": "http",
       "url": "http://localhost:3111/mcp"
-    },
-    "rcooni": {
-      "type": "http",
-      "url": "http://localhost:3121/mcp"
     }
   }
 }

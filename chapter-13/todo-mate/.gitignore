@@ -1,4 +1,8 @@
 .vscode
-.DS_STORE
+.DS_Store
 node_modules
 SPEC.md
+.env
+.env.local
+# Created by Code 13.1 (claude mcp add --scope project); see _example.mcp.json
+.mcp.json

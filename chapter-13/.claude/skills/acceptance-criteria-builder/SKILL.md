@@ -101,7 +101,7 @@ If the template is not available, produce the same sections directly in the resp
 
 ## Log-verifiable criteria (optional, Kamori-connected projects)
 
-When a criterion maps to a signal that the application already logs, phrase it so it can be checked against the log store as well as the UI. For the ToDo app, a persistence criterion can be stated against Kamori fields — for example, "after reload, `storage_read` reports `raw_count` > 0 and `mapped_text_missing` == 0 for the same `trace_id`." Only do this for signals that are actually emitted; do not invent field names. This makes the criterion verifiable from evidence, not just by manual inspection. Adding the criterion does not mean this Skill queries Kamori — verification happens later, with `kamori-debug-error`.
+When a criterion maps to a signal that the application already logs, phrase it so it can be checked against the log store as well as the UI. For the ToDo app, a persistence criterion can be stated against Kamori fields — for example, "after reload, `storage_read` reports `item_count` > 0 and `mapped_text_missing` == 0 for the same `trace_id`." Only do this for signals that are actually emitted; do not invent field names. This makes the criterion verifiable from evidence, not just by manual inspection. Adding the criterion does not mean this Skill queries Kamori — verification happens later, with `kamori-debug-error`.
 
 ## User story input
 

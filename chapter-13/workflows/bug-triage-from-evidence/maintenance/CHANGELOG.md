@@ -6,6 +6,7 @@ Added (Chapter 13 — connected runtime evidence via Kamori MCP):
 
 - A `kamori-debug-error` gather step in `WORKFLOW.md` before ticket generation: when a Kamori MCP connection is available, gather live read-only runtime evidence (frequency, scope, and the `trace_id` chain across `todo-web` and `todo-api`) and pass it into `bug-ticket-from-logs` alongside any supplied evidence.
 - `README.md` now lists `kamori-debug-error` under the skills the workflow uses, and its "Don't use it when" note reflects that read-only live Kamori queries are now part of the workflow.
+- `maintenance/scope-note.md`, `review/review-checklist.md`, and `tests/core-case.md` aligned with the new boundary: read-only Kamori queries through `kamori-debug-error` are in scope; writes to Kamori and queries outside that skill are not.
 
 Reason:
 Earlier the ticket relied only on pasted evidence and assumptions about frequency and scope. Connecting Kamori through MCP lets the workflow gather the runtime evidence itself and carry observed values (exact rows, `trace_id`, `received_at`) into the ticket. The boundary is unchanged in kind: Kamori access is read-only and reached only through `kamori-debug-error`; the workflow still doesn't write to Kamori, edit code, or file the ticket.

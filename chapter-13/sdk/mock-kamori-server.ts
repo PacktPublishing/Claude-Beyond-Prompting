@@ -20,7 +20,7 @@
  *             the key is aligned the loaded rows have no text and render blank.
  * Fault 2 only appears at runtime AFTER the key is aligned, so its evidence comes from a later
  * session in which a developer had already tried the key fix and refreshed — that read is
- * pre-seeded here (trace trc_7c3d) so a single observational run can surface both faults without
+ * pre-seeded here (trace trc_51yc4t) so a single observational run can surface both faults without
  * editing code. The logs are evidence, not a verdict: the investigation must still correlate each
  * fault with the repository.
  *
@@ -44,7 +44,7 @@ type LogRow = {
 // A small, coherent slice of runtime evidence for Bug 3. Three traces tell the story:
 //   trc_9a2c1  — a completion toggle that persisted to write_key "todo-items"
 //   trc_51y8un — the page reload that read from read_key "tasks" and found nothing (fault 1)
-//   trc_7c3d   — a later reload, after the key was aligned to "todo-items": rows load but every
+//   trc_51yc4t — a later reload, after the key was aligned to "todo-items": rows load but every
 //                one is missing its text (mapped_text_missing), exposing fault 2
 const LOGS: LogRow[] = [
   {
@@ -97,7 +97,7 @@ const LOGS: LogRow[] = [
     status: "empty",
     received_at: "2025-09-28T02:00:42.418Z",
   },
-  // trc_7c3d — a later reload, after a developer aligned the read key to "todo-items".
+  // trc_51yc4t — a later reload, after a developer aligned the read key to "todo-items".
   // The rows now load (item_count 1) but every one is missing its text (mapped_text_missing 1):
   // fault 1 is gone, fault 2 is exposed.
   {
@@ -105,7 +105,7 @@ const LOGS: LogRow[] = [
     service: "todo-web",
     level: "info",
     message: "page_refresh",
-    trace_id: "trc_7c3d",
+    trace_id: "trc_51yc4t",
     received_at: "2025-09-28T02:05:16.700Z",
   },
   {
@@ -113,7 +113,7 @@ const LOGS: LogRow[] = [
     service: "todo-web",
     level: "info",
     message: "storage_read",
-    trace_id: "trc_7c3d",
+    trace_id: "trc_51yc4t",
     read_key: "todo-items",
     item_count: 1,
     mapped_text_missing: 1,
@@ -125,7 +125,7 @@ const LOGS: LogRow[] = [
     service: "todo-web",
     level: "info",
     message: "task_list_rendered",
-    trace_id: "trc_7c3d",
+    trace_id: "trc_51yc4t",
     rendered_count: 1,
     blank_text_count: 1,
     received_at: "2025-09-28T02:05:16.740Z",

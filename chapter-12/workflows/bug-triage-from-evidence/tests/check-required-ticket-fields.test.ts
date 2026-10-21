@@ -241,14 +241,17 @@ test("a failing run writes a started + failed Kamori log pair to stderr", () => 
 
   assert.equal(logs.length, 2, "exactly two structured log lines (start, finish)");
   for (const entry of logs) {
+    // The audited Kamori envelope: service / level / message / trace_id, fields spread FLAT.
     assert.equal(entry.service, "ticket-validator");
-    assert.ok("level" in entry && "message" in entry && "details" in entry);
+    assert.ok("level" in entry && "message" in entry && "trace_id" in entry);
+    assert.ok(!("details" in entry), "no `details` wrapper — fields are flat (audited format)");
   }
+  assert.equal(logs[0].trace_id, logs[1].trace_id, "both lines share one per-run trace_id");
   assert.equal(logs[0].level, "info");
   assert.equal(logs[0].message, "ticket validation started");
   assert.equal(logs[1].level, "warn");
   assert.equal(logs[1].message, "ticket validation failed");
-  assert.ok(Array.isArray((logs[1].details as Record<string, unknown>).problems));
+  assert.ok(Array.isArray(logs[1].problems), "problems is a flat top-level field");
 });
 
 test("a passing run finishes with an info 'ticket validation passed' log", () => {

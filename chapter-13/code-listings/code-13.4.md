@@ -1,4 +1,10 @@
-> Investigate why an added ToDo Mate task disappears after a page reload.
+> What services are currently logging to Kamori?
 
-Inspect the repository and use the available evidence.
-Don't modify the code yet.
+⏺ kamori - list_services (MCP)
+  ⎿  todo-api
+     todo-web
+
+⏺ Two services are currently logging to Kamori:
+
+  - todo-api — the Express backend
+  - todo-web — the Vite + React frontend

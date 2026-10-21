@@ -13,14 +13,14 @@
  *
  * Optional companion track; the book introduces the SDK from Part III. Safe to ignore until then.
  *
- * Run:  npm run bug-ticket   (from this chapter-12/sdk/ folder, with ANTHROPIC_API_KEY set)
+ * Run:  npm run bug-ticket   (from this chapter-13/sdk/ folder, with ANTHROPIC_API_KEY set)
  */
 import { query } from "@anthropic-ai/claude-agent-sdk";
 
-// THE PROJECT ROOT is the control plane's home: chapter-12/ holds the operating contract
+// THE PROJECT ROOT is the control plane's home: chapter-13/ holds the operating contract
 // (CLAUDE.md) and the reusable capabilities (.claude/skills/). Pointing cwd here is what lets
 // settingSources: ["project"] find and load them — the same files the CLI loads when you
-// `cd chapter-12 && claude`. (The app itself lives one level down, in todo-mate/.)
+// `cd chapter-13 && claude`. (The app itself lives one level down, in todo-mate/.)
 const PROJECT_ROOT = new URL("..", import.meta.url).pathname;
 
 // THE HARNESS, DRIVEN FROM CODE. This single `query({ prompt, options })` runs the same

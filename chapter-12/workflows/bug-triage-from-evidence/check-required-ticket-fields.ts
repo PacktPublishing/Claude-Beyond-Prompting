@@ -37,17 +37,25 @@
  *   $ node workflows/bug-triage-from-evidence/check-required-ticket-fields.ts artifacts/generated/bug-ticket.md
  */
 import { readFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
 
 // --- Kamori-format structured logging -------------------------------------------------
-// Standing project rule: all structured, detailed logs use the Kamori shape
-// (service / level / message / details), the same shape ToDo Mate's backend emits
-// (todo-mate/server/src/logger.ts). Diagnostics go to STDERR so STDOUT carries only the
+// Standing project rule: all structured logs use the Kamori envelope
+// (service / level / message / trace_id), with any extra fields spread FLAT at the top
+// level — the exact shape ToDo Mate's backend emits through @usekamori/sdk
+// (todo-mate/server/src/logger.ts) and the shape Kamori stores. There is no `details`
+// wrapper: the SDK sends the event object verbatim, and Kamori adds `received_at` on ingest
+// (a client never sends it). Diagnostics go to STDERR so STDOUT carries only the
 // human-readable contract result the workflow reads (Code 12.6).
 type LogLevel = "info" | "warn" | "error";
 
-function kamoriLog(level: LogLevel, message: string, details?: Record<string, unknown>): void {
+// One trace_id per run correlates this validator's start and finish lines — the same
+// "one trace_id per action" convention the Chapter 13 Kamori investigation relies on.
+const TRACE_ID = "trc_" + randomUUID().slice(0, 6);
+
+function kamoriLog(level: LogLevel, message: string, fields: Record<string, unknown> = {}): void {
   process.stderr.write(
-    JSON.stringify({ service: "ticket-validator", level, message, details: details ?? {} }) + "\n",
+    JSON.stringify({ service: "ticket-validator", level, message, trace_id: TRACE_ID, ...fields }) + "\n",
   );
 }
 

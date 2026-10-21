@@ -8,7 +8,8 @@ Does the change still support bug triage from supplied evidence?
 
 ## Scope:
 
-Does the workflow still avoid code fixes, live Kamori queries, root-cause claims, and postmortems?
+Does the workflow still avoid code fixes, writes to Kamori, Kamori queries outside `kamori-debug-error`, root-cause claims, and postmortems?
+Are live Kamori queries still read-only and reached only through `kamori-debug-error`?
 
 ## Trigger behavior:
 
@@ -24,7 +25,7 @@ Does the output still match `tests/expected-output.md`?
 
 ## Supporting Skills:
 
-Do changes to `bug-ticket-from-logs`, `repo-orientation`, `acceptance-criteria-builder`, or `handoff-summary` affect expected output?
+Do changes to `repo-orientation`, `kamori-debug-error`, `bug-ticket-from-logs`, `acceptance-criteria-builder`, or `handoff-summary` affect expected output?
 
 ## Maintenance:
 

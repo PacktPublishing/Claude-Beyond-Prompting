@@ -18,14 +18,20 @@
  *   $ node workflows/release-note/check-required-release-note-fields.ts artifacts/generated/pr-summary.md
  */
 import { readFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
 
-// Kamori-format structured logging (service / level / message / details) to STDERR, matching
-// ToDo Mate's backend logger. STDOUT carries only the human-readable contract result.
+// Kamori-format structured logging to STDERR, matching ToDo Mate's backend logger: the
+// envelope is service / level / message / trace_id with any extra fields spread FLAT at the
+// top level (no `details` wrapper — the SDK sends the event verbatim, Kamori adds received_at
+// on ingest). STDOUT carries only the human-readable contract result.
 type LogLevel = "info" | "warn" | "error";
 
-function kamoriLog(level: LogLevel, message: string, details?: Record<string, unknown>): void {
+// One trace_id per run correlates this validator's start and finish lines.
+const TRACE_ID = "trc_" + randomUUID().slice(0, 6);
+
+function kamoriLog(level: LogLevel, message: string, fields: Record<string, unknown> = {}): void {
   process.stderr.write(
-    JSON.stringify({ service: "release-note-validator", level, message, details: details ?? {} }) + "\n",
+    JSON.stringify({ service: "release-note-validator", level, message, trace_id: TRACE_ID, ...fields }) + "\n",
   );
 }
 

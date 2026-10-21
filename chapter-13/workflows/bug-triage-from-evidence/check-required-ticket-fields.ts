@@ -26,25 +26,36 @@
  * The validator checks READINESS, NOT TRUTH: a pass means the ticket meets the checkable
  * standard, not that its claims are correct. Human review remains the semantic check.
  *
- * The rules below are the code twin of output-contract.md (Code 12.4). As the chapter notes,
- * the script does NOT load that file at runtime — the contract DOCUMENTS the standard; this
- * code ENFORCES it. If the contract changes, this script and its tests change with it.
+ * The rules below enforce the CHECKABLE subset of output-contract.md (Code 12.4). As the chapter
+ * notes, the script does NOT load that file at runtime — the contract DOCUMENTS the full standard;
+ * this code ENFORCES the part a deterministic check can confirm. When one of those checkable rules
+ * changes, this script and its tests change with it. Rules that need human judgment (for example,
+ * whether Open questions should still say None when the root cause is unconfirmed) stay in the
+ * contract without a matching check here.
  *
- * Run (from the chapter-12 companion-repository directory):
+ * Run (from the chapter-13 companion-repository directory):
  *   $ node workflows/bug-triage-from-evidence/check-required-ticket-fields.ts artifacts/generated/bug-ticket.md
  */
 import { readFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
 
 // --- Kamori-format structured logging -------------------------------------------------
-// Standing project rule: all structured, detailed logs use the Kamori shape
-// (service / level / message / details), the same shape ToDo Mate's backend emits
-// (todo-mate/server/src/logger.ts). Diagnostics go to STDERR so STDOUT carries only the
+// Standing project rule: all structured logs use the Kamori envelope
+// (service / level / message / trace_id), with any extra fields spread FLAT at the top
+// level — the exact shape ToDo Mate's backend emits through @usekamori/sdk
+// (todo-mate/server/src/logger.ts) and the shape Kamori stores. There is no `details`
+// wrapper: the SDK sends the event object verbatim, and Kamori adds `received_at` on ingest
+// (a client never sends it). Diagnostics go to STDERR so STDOUT carries only the
 // human-readable contract result the workflow reads (Code 12.6).
 type LogLevel = "info" | "warn" | "error";
 
-function kamoriLog(level: LogLevel, message: string, details?: Record<string, unknown>): void {
+// One trace_id per run correlates this validator's start and finish lines — the same
+// "one trace_id per action" convention the Chapter 13 Kamori investigation relies on.
+const TRACE_ID = "trc_" + randomUUID().slice(0, 6);
+
+function kamoriLog(level: LogLevel, message: string, fields: Record<string, unknown> = {}): void {
   process.stderr.write(
-    JSON.stringify({ service: "ticket-validator", level, message, details: details ?? {} }) + "\n",
+    JSON.stringify({ service: "ticket-validator", level, message, trace_id: TRACE_ID, ...fields }) + "\n",
   );
 }
 
@@ -57,6 +68,11 @@ const DISALLOWED_EXPECTED_BEHAVIOR = "The application should work normally.";
 // A lone dash (em dash, en dash, or hyphen) is the empty-evidence tell from Code 12.1.
 // The contract is explicit: "A dash doesn't count as evidence."
 const DASH_ONLY = /^[\s—–-]*$/;
+
+// "Not provided" is the generic fallback the contract allows for OTHER fields, but it is NOT
+// evidence. In the Evidence section it must fail exactly like a dash: when no evidence exists the
+// ticket is not ready, and a human must supply it (Code 12.4 Evidence rule / Code 12.8 stop path).
+const NOT_PROVIDED = /^not provided\.?$/i;
 
 interface Section {
   heading: string;
@@ -118,11 +134,11 @@ function validate(markdown: string): string[] {
   }
 
   // Rule 3 (Evidence): checked BEFORE Expected behavior so the observation matches Code 12.6.
-  // The Evidence section must carry a real reference (log excerpt, trace ID, ...). A dash or an
-  // empty body doesn't count — "The validator checks readiness, not truth", but absent evidence
-  // is a readiness failure another developer would hit immediately.
+  // The Evidence section must carry a real reference (log excerpt, trace ID, ...). A dash, an empty
+  // body, or a bare "Not provided" doesn't count — "The validator checks readiness, not truth", but
+  // absent evidence is a readiness failure another developer would hit immediately.
   const evidence = sections.get("evidence");
-  if (evidence && DASH_ONLY.test(evidence.body)) {
+  if (evidence && (DASH_ONLY.test(evidence.body) || NOT_PROVIDED.test(evidence.body.trim()))) {
     problems.push("- Evidence: no log excerpt provided");
   }
 

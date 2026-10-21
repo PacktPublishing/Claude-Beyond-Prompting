@@ -1,6 +1,6 @@
 .vscode
-.DS_STORE
-node_modules
+.DS_Store
+node_modules/
+**/.claude/settings.local.json
 SPEC*.md
 PENDING-CHAPTER-UPDATES.md
- 
