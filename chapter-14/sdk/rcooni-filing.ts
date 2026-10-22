@@ -7,7 +7,7 @@
  * audit URL.
  *
  * The CLI expresses this boundary with a `PreToolUse` hook (.claude/settings.json +
- * .claude/hooks/validate-rcooni-ticket.mjs) plus the interactive approval prompt. The Agent SDK
+ * .claude/hooks/validate-rcooni-ticket.ts) plus the interactive approval prompt. The Agent SDK
  * expresses the SAME boundary with two options — and NEITHER may be `dontAsk`:
  *
  *   1. hooks.PreToolUse  — the deterministic invariant. Runs the canonical Chapter 12 validator on

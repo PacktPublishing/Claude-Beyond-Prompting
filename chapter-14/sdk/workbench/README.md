@@ -41,7 +41,7 @@ auto-allowed. It falls through to two gates, in order, and **neither is `dontAsk
    to one issue while a fresh run files a new one.
 
 This is the SDK form of the CLI's `PreToolUse` hook (`.claude/settings.json` +
-`.claude/hooks/validate-rcooni-ticket.mjs`) plus the interactive approval prompt.
+`.claude/hooks/validate-rcooni-ticket.ts`) plus the interactive approval prompt.
 
 ## Run it
 
@@ -60,8 +60,9 @@ export RCOONI_MCP_URL=http://localhost:3121/mcp   # RCOONI_MCP_TOKEN for auth
 export RCOONI_AUTO_APPROVE=1                       # approve the write without an interactive prompt
 ```
 
-If a server is not running, the composition falls back to the in-process mocks
-(`../mock-kamori-server.ts`, `../mock-rcooni-server.ts`) so the shape stays runnable offline. As the
+By default the composition uses the in-process mocks (`../mock-kamori-server.ts`,
+`../mock-rcooni-server.ts`), so the shape runs offline. Set `KAMORI_MCP_URL` and `RCOONI_MCP_URL`
+(above) to use the Docker stack instead. As the
 chapter's honesty caveat notes, a local stand-in is still an *external* MCP server from the host's
 point of view — process locality does not change the client/server roles or the boundary.
 

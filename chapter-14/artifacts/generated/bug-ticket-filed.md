@@ -10,8 +10,8 @@ After toggling or adding a task and reloading the page, the task list should sho
 
 ## Evidence
 
-Kamori trace `trc_9a2c1` — `storage_write write_key="todo-items" item_count=5 status=success`.
-Kamori trace `trc_51y8un` — `storage_read read_key="tasks" raw_count=0 status=empty` on the reload.
+Kamori trace `trc_51y8un` — `storage_write write_key="todo-items" item_count=5 status=success`.
+Kamori trace `trc_51yc4t` — `storage_read read_key="tasks" item_count=0 status=empty` on the reload.
 Repository: `todo-mate/src/store/taskStore.ts` writes to `todo-items` but reads from `tasks`.
 
 ## Open questions

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__kamori"
+    ],
+    "additionalDirectories": [
+      "../"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "kamori",
+    "rcooni"
+  ]
+}

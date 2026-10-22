@@ -3,6 +3,7 @@ name: <kebab-case-name>
 description: <TRIGGER, WHAT, WHEN, OUTPUT, NEGATIVE-SCOPE>
 tools: <Tools to use, e.g. Read, Grep, Glob>
 ---
+
 You <have exactly one bounded responsibility>. You are <x>, not <y>.
 
 ## What you work from

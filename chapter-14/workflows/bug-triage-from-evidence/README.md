@@ -10,6 +10,8 @@ The user wants Claude to inspect the repository, fix code, assign severity, or w
 
 Live Kamori queries are part of this workflow, but read-only and only through `kamori-debug-error` — the workflow gathers runtime evidence, it does not write to Kamori or repair code.
 
+When the request asks to file, the workflow ends with one external write: the validated ticket goes to rcooni through `mcp__rcooni__create_issue`. Two gates outside the workflow govern that write: the PreToolUse hook and the ask rule in `todo-mate/.claude/settings.json`.
+
 Skills this workflow uses:
 
 - `repo-orientation`
@@ -17,6 +19,10 @@ Skills this workflow uses:
 - `bug-ticket-from-logs`
 - `acceptance-criteria-builder`
 - `handoff-summary`
+
+Subagent this workflow uses:
+
+- `persistence-reviewer` — the independent review before a ticket is drafted
 
 Expected output:
 A structured bug triage artifact with evidence, unknowns, acceptance criteria, open questions, and handoff notes.

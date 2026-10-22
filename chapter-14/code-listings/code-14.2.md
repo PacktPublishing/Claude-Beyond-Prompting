@@ -1,6 +1,6 @@
 ---
 name: persistence-reviewer
-description: Use proactively to independently review a proposed ToDo Mate persistence root cause — after a finding exists and before any bug ticket is filed — and decide whether it is genuinely supported. It weighs the finding against the repository and Kamori runtime evidence supplied to it, separates supported fact from inference, actively looks for simpler or conflicting explanations, and returns a verdict plus the evidence gaps. Do not use it to gather new evidence, query Kamori, edit or repair code, or file issues.
+description: Use proactively to independently review a proposed ToDo Mate persistence root cause, after a finding exists and before any bug ticket is filed, and decide whether it is genuinely supported. It weighs the finding against the repository and Kamori runtime evidence supplied to it, separates supported fact from inference, actively looks for simpler or conflicting explanations, and returns a verdict plus the evidence gaps. Do not use it to gather new evidence, query Kamori, edit or repair code, or file issues.
 tools: Read, Grep, Glob
 ---
 

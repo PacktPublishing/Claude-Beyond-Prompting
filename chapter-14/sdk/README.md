@@ -6,7 +6,7 @@ This folder is **optional**. Chapter 14 assembles the accumulated capabilities i
 **workbench**. Its new "From Markdown to Code" piece is the workbench's single **external-state**
 action: filing a validated ticket into the write-capable **rcooni** tracker behind a two-layer
 approval boundary. The CLI expresses that boundary with a `PreToolUse` hook (`.claude/settings.json`
-+ `.claude/hooks/validate-rcooni-ticket.mjs`) plus the interactive approval prompt; the Agent SDK
++ `.claude/hooks/validate-rcooni-ticket.ts`) plus the interactive approval prompt; the Agent SDK
 expresses the **same** boundary with two options — and neither may be `dontAsk`.
 
 This `sdk/` track holds the Chapter 14 twin plus the four files carried forward:
@@ -71,11 +71,11 @@ before it ever reaches a human.
 
 ### Local or remote is deployment, not architecture
 
-By default `rcooni-filing.ts` connects to the **local Dockerized rcooni** — the same
-`http://localhost:3121/mcp` the project declares in `.mcp.json`. Set `RCOONI_MCP_URL` to point
-elsewhere (with `RCOONI_MCP_TOKEN` for bearer auth) and the option shape is identical; the
-`create_issue` tool keeps its name. If neither is running, the file falls back to the **in-process
-mock** in `mock-rcooni-server.ts` so the filing shape stays runnable offline.
+By default `rcooni-filing.ts` uses the **in-process mock** in `mock-rcooni-server.ts`, so the
+filing shape runs offline. Set `RCOONI_MCP_URL=http://localhost:3121/mcp` (the endpoint the project
+declares in `todo-mate/.mcp.json`) to use the local Dockerized rcooni, or point it at a shared server
+(with `RCOONI_MCP_TOKEN` for bearer auth). The option shape is identical either way, and the
+`create_issue` tool keeps its name. `kamori-investigation.ts` works the same way with `KAMORI_MCP_URL`.
 
 `mock-rcooni-server.ts` uses the SDK's in-process **`sdk`** transport (`createSdkMcpServer` +
 `tool`) and, unlike the read-only Kamori mock, **accepts a write**: a single `create_issue` into an
